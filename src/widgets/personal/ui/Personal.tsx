@@ -147,7 +147,7 @@ export default function Personal({ onOpenModal }: PersonalProps) {
             {trainerCategories.map((category) => (
               <button key={category.id} type="button" onClick={() => selectCategory(category.id)} aria-pressed={category.id === activeCategory} aria-label={category.label}
                 className={cn('home-text-link min-h-12 border-b-2 py-3 text-left text-sm font-medium md:text-base',
-                  category.id === activeCategory ? 'border-[#F5B800] text-white' : 'border-transparent text-white/60')}>
+                  category.id === activeCategory ? 'border-white text-white' : 'border-transparent text-white/60')}>
                 <span className="sm:hidden">{category.id === 'personal' ? 'Персональные' : 'Групповые'}</span>
                 <span className="hidden sm:inline">{category.label}</span>
               </button>

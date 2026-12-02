@@ -66,7 +66,7 @@ export default function Zones() {
   return (
     <section id="zones" className="deferred-section relative overflow-hidden py-20">
 
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#F5B800]/5 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#23425E]/5 to-transparent" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -101,7 +101,7 @@ export default function Zones() {
                 >
                   <div className="glass-card py-5">
                     <div className="flex items-start gap-4">
-                      <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#F5B800] to-[#D89B00] flex items-center justify-center flex-shrink-0">
+                      <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#23425E] to-[#01203C] flex items-center justify-center flex-shrink-0">
                         <zone.icon className="w-5 h-5 text-white" />
                       </div>
 
@@ -144,7 +144,7 @@ export default function Zones() {
                     onClick={() => setCurrentIndex(index)}
                     className={`h-2 w-2 rounded-full transition-[width,background-color,opacity] duration-300 ${
                       index === currentIndex
-                        ? 'w-8 bg-gradient-to-r from-[#F5B800] to-[#D89B00]'
+                        ? 'w-8 bg-white'
                         : 'bg-white/20'
                     }`}
                   />

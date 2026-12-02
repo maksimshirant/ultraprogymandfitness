@@ -34,7 +34,7 @@ export default function PreviewCard({
           className="h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,7,12,0.24)_0%,rgba(5,7,12,0.42)_36%,rgba(5,7,12,0.76)_70%,rgba(5,7,12,0.94)_100%)] lg:bg-[linear-gradient(180deg,rgba(5,7,12,0.06)_0%,rgba(5,7,12,0.12)_42%,rgba(5,7,12,0.44)_72%,rgba(5,7,12,0.86)_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,184,0,0.2),transparent_42%)] lg:bg-[radial-gradient(circle_at_top_right,rgba(245,184,0,0.12),transparent_40%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(35,66,94,0.2),transparent_42%)] lg:bg-[radial-gradient(circle_at_top_right,rgba(35,66,94,0.12),transparent_40%)]" />
       </div>
 
       <div className="relative z-10 flex min-h-[320px] flex-col justify-end p-7 sm:min-h-[360px] sm:p-10 lg:min-h-[500px] lg:p-6 xl:min-h-[520px] xl:p-7">

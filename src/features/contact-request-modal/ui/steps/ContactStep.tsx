@@ -57,7 +57,7 @@ export function ContactStep({
           <button
             type="button"
             onClick={onChangeSelection}
-            className="home-text-link shrink-0 self-center text-[#F5B800] lg:hover:text-[#FFD351]"
+            className="home-text-link shrink-0 self-center text-[#f3f4f6] lg:hover:text-[#fff]"
           >
             {MODAL_TEXT.changeSelection}
           </button>
@@ -130,7 +130,7 @@ export function ContactStep({
               onSetPrivacyAccepted(event.target.checked);
               if (formError) onSetFormError(null);
             }}
-            className="mt-1 h-4 w-4 rounded border-white/30 bg-transparent accent-[#F5B800]"
+            className="mt-1 h-4 w-4 rounded border-white/30 bg-transparent accent-[#23425E]"
           />
           <span>
             {MODAL_TEXT.consentPrefix}{' '}

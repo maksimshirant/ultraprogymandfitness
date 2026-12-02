@@ -40,7 +40,7 @@ export function DesktopScrollNavigation({
           className={({ isActive }) =>
             cn(
               'flex min-h-14 min-w-[4.75rem] flex-col items-center justify-center gap-1 rounded-[1.25rem] px-2 py-1.5 text-[10px] font-semibold transition-colors xl:min-w-[5.25rem] xl:text-xs',
-              isActive ? 'bg-white/[0.16] text-[#F5B800] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]' : 'text-gray-300 hover:bg-white/[0.07] hover:text-white'
+              isActive ? 'bg-white/[0.16] text-[#fff] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]' : 'text-gray-300 hover:bg-white/[0.07] hover:text-white'
             )
           }
         >
@@ -57,7 +57,7 @@ export function DesktopScrollNavigation({
         href="tel:+78443323323"
         className="home-text-link inline-flex items-center gap-2 px-3 text-white xl:px-4"
       >
-        <Phone className="h-4 w-4 text-[#F5B800]" />
+        <Phone className="h-4 w-4 text-[#f3f4f6]" />
         Позвонить
       </a>
       <button
@@ -65,7 +65,7 @@ export function DesktopScrollNavigation({
         onClick={() => onOpenModal()}
         className="home-text-link inline-flex items-center gap-2 px-3 text-white xl:px-4"
       >
-        <CalendarPlus className="h-4 w-4 text-[#F5B800]" />
+        <CalendarPlus className="h-4 w-4 text-[#f3f4f6]" />
         Записаться
       </button>
     </nav>

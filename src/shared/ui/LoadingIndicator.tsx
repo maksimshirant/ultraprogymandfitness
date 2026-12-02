@@ -13,8 +13,8 @@ export function LoadingIndicator({ fullscreen = false }: LoadingIndicatorProps) 
         fullscreen ? 'min-h-screen w-full px-4' : 'w-full py-14'
       )}
     >
-      <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#F5B800]/20 bg-[#F5B800]/8">
-        <Spinner className="h-7 w-7 text-[#F5B800]" />
+      <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-[#23425E]/20 bg-[#23425E]/8">
+        <Spinner className="h-7 w-7 text-[#f3f4f6]" />
       </span>
     </div>
   );

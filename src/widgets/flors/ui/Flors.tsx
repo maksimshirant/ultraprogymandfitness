@@ -196,7 +196,7 @@ export default function Flors() {
               {floorConfigs.map((floor, floorIndex) => (
                 <div key={floor.id} className={cn('flex items-end gap-2', floorIndex > 0 && 'border-l border-white/10 pl-4')}>
                   <div className="pb-2 pr-1">
-                    <span className="block whitespace-nowrap text-xs font-semibold uppercase text-[#F5B800]">{floor.label}</span>
+                    <span className="block whitespace-nowrap text-xs font-semibold uppercase text-[#f3f4f6]">{floor.label}</span>
                   </div>
 
                   {floor.zones.map((zone) => {
@@ -212,7 +212,7 @@ export default function Flors() {
                         className={cn(
                           'home-text-link border-b-2 px-3 py-3 text-left transition-colors duration-200',
                           isActive
-                            ? 'border-[#F5B800] text-white'
+                            ? 'border-white text-white'
                             : 'border-transparent text-gray-400 hover:border-white/30 hover:text-white'
                         )}
                       >
@@ -302,7 +302,7 @@ export default function Flors() {
                       onClick={() => {
                         setViewerSlide(index);
                       }}
-                      className={cn('w-28 shrink-0 overflow-hidden rounded-sm border-2 bg-black/30 text-left transition-colors sm:w-36', index === currentViewerSlide ? 'border-[#F5B800]' : 'border-transparent hover:border-white/40')}
+                      className={cn('w-28 shrink-0 overflow-hidden rounded-sm border-2 bg-black/30 text-left transition-colors sm:w-36', index === currentViewerSlide ? 'border-white' : 'border-transparent hover:border-white/40')}
                       aria-label={'Показать фото ' + (index + 1) + ' зоны ' + activeZone.title}
                       aria-pressed={index === currentViewerSlide}
                     >

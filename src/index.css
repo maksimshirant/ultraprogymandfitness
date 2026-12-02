@@ -38,19 +38,19 @@
     --card-foreground: 0 0% 98%;
     --popover: 30 8% 8%;
     --popover-foreground: 0 0% 98%;
-    --primary: 45 100% 48%;
+    --primary: 209.5 45.7% 25.3%;
     --primary-foreground: 0 0% 100%;
     --secondary: 30 7% 12%;
     --secondary-foreground: 0 0% 98%;
     --muted: 30 6% 15%;
     --muted-foreground: 30 5% 60%;
-    --accent: 45 100% 48%;
+    --accent: 209.5 45.7% 25.3%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 30 8% 18%;
     --input: 30 8% 15%;
-    --ring: 45 100% 48%;
+    --ring: 0 0% 100%;
     --radius: 0.75rem;
     /* Corner radius for the flat action controls across the site. */
     --control-radius: 4px;
@@ -87,12 +87,12 @@
 @layer components {
   .gradient-text {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #F5B800 0%, #FFD247 45%, #D89B00 100%);
+    background-image: linear-gradient(135deg, #fff 0%, #f3f4f6 45%, #fff 100%);
   }
   
   .gradient-text-accent {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #F5B800 0%, #D89B00 100%);
+    background-image: linear-gradient(135deg, #fff 0%, #f3f4f6 100%);
   }
   
   .glass-card {
@@ -174,7 +174,7 @@
     white-space: normal;
     padding-inline: 0.03em;
     padding-bottom: 0.12em;
-    background-image: linear-gradient(90deg, #F5B800 0%, #FFD247 52%, #D89B00 100%);
+    background-image: linear-gradient(90deg, #23425e 0%, #01203c 52%, #23425e 100%);
     background-repeat: no-repeat;
     background-size: 100% 0.16em;
     background-position: 0 100%;
@@ -203,7 +203,7 @@
   }
   
   .gradient-bg {
-    background: linear-gradient(180deg, #0a0a0f 0%, #15120A 50%, #0a0a0f 100%);
+    background: linear-gradient(180deg, #0a0a0f 0%, #000c1c 50%, #0a0a0f 100%);
   }
   
   .gradient-bg-radial {
@@ -221,7 +221,7 @@
     width: 24rem;
     height: 24rem;
     border-radius: 9999px;
-    background: rgba(245, 184, 0, 0.2);
+    background: rgba(35, 66, 94, 0.2);
     filter: blur(120px);
   }
 
@@ -232,7 +232,7 @@
     width: 24rem;
     height: 24rem;
     border-radius: 9999px;
-    background: rgba(245, 184, 0, 0.2);
+    background: rgba(35, 66, 94, 0.2);
     filter: blur(120px);
   }
 
@@ -244,7 +244,7 @@
     height: 38rem;
     transform: translate(-50%, -50%);
     border-radius: 9999px;
-    background: rgba(245, 184, 0, 0.1);
+    background: rgba(35, 66, 94, 0.1);
     filter: blur(150px);
   }
   
@@ -325,7 +325,7 @@
 }
 
 ::selection {
-  background: rgba(245, 184, 0, 0.3);
+  background: rgba(35, 66, 94, 0.6);
   color: white;
 }
 
@@ -386,7 +386,7 @@
   .document-modal-scroll {
     -ms-overflow-style: auto;
     scrollbar-width: thin;
-    scrollbar-color: rgba(245, 184, 0, 0.9) rgba(255, 255, 255, 0.08);
+    scrollbar-color: rgba(255, 255, 255, 0.6) rgba(255, 255, 255, 0.08);
     scrollbar-gutter: stable;
   }
 
@@ -402,7 +402,7 @@
   }
 
   .document-modal-scroll::-webkit-scrollbar-thumb {
-    background: rgba(245, 184, 0, 0.9);
+    background: rgba(255, 255, 255, 0.6);
     border-radius: 999px;
   }
 }
@@ -426,7 +426,7 @@
 .modal-step-scroll {
   -ms-overflow-style: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(245, 184, 0, 0.9) rgba(255, 255, 255, 0.08);
+  scrollbar-color: rgba(255, 255, 255, 0.6) rgba(255, 255, 255, 0.08);
 }
 
 .modal-step-scroll::-webkit-scrollbar {
@@ -439,7 +439,7 @@
 }
 
 .modal-step-scroll::-webkit-scrollbar-thumb {
-  background: rgba(245, 184, 0, 0.9);
+  background: rgba(255, 255, 255, 0.6);
   border-radius: 999px;
 }
 
@@ -461,8 +461,8 @@
   right: 0;
   height: 2.2rem;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffd247 0%, #f5b800 100%);
-  box-shadow: 0 0 10px rgba(245, 184, 0, 0.45);
+  background: linear-gradient(180deg, #23425e 0%, #01203c 100%);
+  box-shadow: 0 0 10px rgba(35, 66, 94, 0.45);
 }
 
 /* Mobile performance mode: disable costly motion/effects */
@@ -658,15 +658,15 @@
 }
 
 .booking-modal .booking-option-active {
-  border-bottom-color: #f5b800;
-  color: #f5b800;
+  border-bottom-color: #fff;
+  color: #fff;
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine){
 
 .booking-modal .booking-option:hover {
-  border-bottom-color: #f5b800;
-  color: #f5b800;
+  border-bottom-color: #fff;
+  color: #fff;
 }
 }
 
@@ -675,7 +675,7 @@
 }
 
 .booking-modal button:focus-visible {
-  outline: 2px solid #f5b800;
+  outline: 2px solid #fff;
   outline-offset: -2px;
 }
 
@@ -751,7 +751,7 @@
   font-size: clamp(2.5rem, 7vw, 5.5rem);
   font-weight: 900;
   line-height: 1.08;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
 
@@ -799,9 +799,9 @@
 .home-action,
 .btn-primary,
 .booking-modal .btn-primary {
-  border-color: #f5b800;
-  background: #f5b800;
-  color: #111214 !important;
+  border-color: #23425e;
+  background: #23425e;
+  color: #fff !important;
 }
 
 /* Preserve the increased desktop sizing; mobile uses the original angled controls. */
@@ -903,14 +903,14 @@
 
 .home-action:hover,
 .btn-primary:hover {
-  border-color: #ffd247;
-  background: #ffd247;
+  border-color: #01203c;
+  background: #01203c;
 }
 }
 
 .home-action:active,
 .btn-primary:active {
-  background: #dfa900;
+  background: #000c1c;
 }
 
 .home-text-link {
@@ -961,7 +961,7 @@ nav .home-text-link[href^="tel:"] {
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine){
 
 .home-text-link:hover {
-  color: #f5b800;
+  color: #fff;
   text-decoration: underline;
 }
 }
@@ -969,7 +969,7 @@ nav .home-text-link[href^="tel:"] {
 @media (hover: hover) and (pointer: fine) {
   #home-previews a.home-text-link:hover,
   #home-trainers button.home-text-link:hover {
-    color: #f5b800 !important;
+    color: #fff !important;
   }
 }
 
@@ -980,7 +980,7 @@ nav .home-text-link[href^="tel:"] {
 .btn-white:focus-visible,
 .home-photo-link:focus-visible,
 #flors button:focus-visible {
-  outline: 2px solid #f5b800;
+  outline: 2px solid #fff;
   outline-offset: 5px;
 }
 
@@ -1019,7 +1019,7 @@ nav .home-text-link[href^="tel:"] {
   font-size: clamp(1.0625rem, 4.8vw, 1.25rem);
   font-weight: 900;
   line-height: 1.2;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.025em;
   text-align: left;
   text-transform: uppercase;
 }
@@ -1034,11 +1034,11 @@ nav .home-text-link[href^="tel:"] {
 }
 
 .hero-cta-primary {
-  color: #111214;
+  color: #fff;
 }
 
 .hero-cta-primary .hero-cta-shape {
-  fill: #f5b800;
+  fill: #23425e;
 }
 
 .hero-cta-secondary .hero-cta-shape {
@@ -1137,7 +1137,7 @@ nav .home-text-link[href^="tel:"] {
 }
 
 .hero-cta:focus-visible {
-  outline: 2px solid #f5b800;
+  outline: 2px solid #fff;
   outline-offset: 5px;
 }
 
@@ -1147,7 +1147,7 @@ nav .home-text-link[href^="tel:"] {
 
 @media (hover: hover) and (pointer: fine) {
   .hero-cta-primary:hover .hero-cta-shape {
-    fill: #ffd247;
+    fill: #01203c;
   }
 
   .hero-cta-secondary:hover .hero-cta-shape {
@@ -1189,7 +1189,7 @@ nav .home-text-link[href^="tel:"] {
 }
 
 .hero-slide-control:focus-visible {
-  outline: 2px solid #f5b800;
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
@@ -1269,7 +1269,7 @@ nav .home-text-link[href^="tel:"] {
 .club-page :is(button, summary):focus-visible,
 .direction-details-modal button:focus-visible,
 .direction-details-body:focus-visible {
-  outline: 2px solid #f5b800;
+  outline: 2px solid #fff;
   outline-offset: 4px;
 }
 
@@ -1308,7 +1308,7 @@ nav .home-text-link[href^="tel:"] {
 }
 
 .trainer-photo-details-scroll:focus-visible {
-  outline: 2px solid #f5b800;
+  outline: 2px solid #fff;
   outline-offset: -2px;
 }
 
@@ -1347,7 +1347,7 @@ nav .home-text-link[href^="tel:"] {
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine){
 
 #site-header .home-text-link:hover {
-  color: #f5b800;
+  color: #fff;
 }
 }
 

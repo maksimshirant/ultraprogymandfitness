@@ -124,7 +124,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
                     }
                   >
                     {item.label}
-                    <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-gradient-to-r from-[#F5B800] to-[#D89B00] transition-[width] duration-300 lg:group-hover:w-full group-[.active]:w-full" />
+                    <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-white transition-[width] duration-300 lg:group-hover:w-full group-[.active]:w-full" />
                   </NavLink>
                 ))}
               </nav>

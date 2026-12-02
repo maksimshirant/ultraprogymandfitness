@@ -118,7 +118,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
           <p className="mb-6 text-[clamp(1rem,4.5vw,1.5rem)] font-black leading-[1.08] tracking-[-0.055em] text-[#fff]">
             <span className="block w-[142.857%] origin-left scale-x-[0.7] whitespace-nowrap uppercase">Фитнес-клуб UltraPro в Волжском</span>
           </p>
-          <BalancedHeading as="h1" className="text-[min(14vw,12rem)] font-black leading-[1.08] tracking-[-0.055em] text-[#fff]">
+          <BalancedHeading as="h1" className="text-[min(14vw,12rem)] font-black leading-[1.08] tracking-[-0.035em] text-[#fff]">
             <span className="block w-[142.857%] origin-left scale-x-[0.7] whitespace-nowrap uppercase">ТВОЕ ВРЕМЯ<br />СТАТЬ СИЛЬНЕЕ</span>
           </BalancedHeading>
           <div className="mt-6 max-w-3xl text-[#fff]">
@@ -142,7 +142,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
               <ChevronsRight aria-hidden="true" />
             </button>
           </div>
-          <p className="mt-3 text-sm text-white/70">*Бесплатно, по предварительной записи.</p>
+          <p className="mt-3 text-sm text-white/70">*Первое посещение бесплатно, по предварительной записи.</p>
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-20 z-20 sm:bottom-24 lg:bottom-8">
@@ -152,7 +152,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
             <div className="hidden sm:flex">
             {HERO_SLIDES.map((slide, index) => (
               <button key={slide.src} type="button" onClick={() => selectSlide(index)} disabled={!loadedSlides[index]} aria-label={`Фото ${index + 1}: ${slide.label}`} aria-pressed={index === activeSlide} className="hero-slide-control">
-                <span className={index === activeSlide ? 'h-0.5 w-5 bg-[#F5B800]' : 'h-0.5 w-5 bg-white/40'} />
+                <span className={index === activeSlide ? 'h-0.5 w-5 bg-white' : 'h-0.5 w-5 bg-white/40'} />
               </button>
             ))}
             </div>

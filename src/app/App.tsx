@@ -283,7 +283,7 @@ function App() {
                   <button
                     type="button"
                     onClick={() => setIsCookiePolicyOpen(true)}
-                    className="home-text-link text-[#F5B800] underline decoration-[#F5B800]/45 underline-offset-4 lg:hover:text-[#FFD65A]"
+                    className="home-text-link text-[#f3f4f6] underline decoration-white/45 underline-offset-4 lg:hover:text-[#fff]"
                   >
                     Политика обработки персональных данных
                   </button>

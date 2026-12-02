@@ -115,7 +115,7 @@ export default function HomePage({ onOpenModal }: HomePageProps) {
           <div className="order-2 grid gap-8 md:order-3 md:col-span-2 md:grid-cols-2 md:gap-12">
             {featuredDirections.map((direction) => (
               <article key={direction.key} className="relative max-w-md pr-10 md:pr-0">
-                  <Link to={`/schedule#${direction.key}`} aria-label={`О направлении: ${direction.text}`} className="absolute inset-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5B800] md:hidden">
+                  <Link to={`/schedule#${direction.key}`} aria-label={`О направлении: ${direction.text}`} className="absolute inset-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:hidden">
                     <ChevronRight className="absolute right-0 top-1/2 h-6 w-6 -translate-y-1/2 text-white/80" aria-hidden="true" />
                   </Link>
                   <BalancedHeading as="h3" className="text-xl font-bold leading-tight text-white sm:text-2xl">{direction.text}</BalancedHeading>

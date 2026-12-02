@@ -32,8 +32,8 @@ export default function FAQ() {
               className="border-b border-white/15 last:border-0"
             >
               <AccordionPrimitive.Header className="flex">
-                <AccordionPrimitive.Trigger className="group flex min-h-16 w-full items-start justify-between gap-5 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F5B800] md:items-center md:py-6">
-                  <span className="text-sm font-semibold leading-relaxed text-white transition-colors group-data-[state=open]:text-[#F5B800] motion-reduce:transition-none lg:group-hover:text-[#F5B800]">
+                <AccordionPrimitive.Trigger className="group flex min-h-16 w-full items-start justify-between gap-5 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:items-center md:py-6">
+                  <span className="text-sm font-semibold leading-relaxed text-white/80 transition-colors group-data-[state=open]:text-[#fff] motion-reduce:transition-none lg:group-hover:text-[#fff]">
                     {faq.question}
                   </span>
                   <div
@@ -41,7 +41,7 @@ export default function FAQ() {
                     aria-hidden="true"
                   >
                     {openValue === `faq-${index}` ? (
-                      <Minus className="h-5 w-5 text-[#F5B800]" />
+                      <Minus className="h-5 w-5 text-[#fff]" />
                     ) : (
                       <Plus className="h-5 w-5 text-white/60" />
                     )}
