@@ -541,7 +541,7 @@ export default function Modal({
         question: questionText || undefined,
         message: messageText,
         consentToPrivacy: isPrivacyAccepted,
-        pageUrl: typeof window !== 'undefined' ? window.location.href : undefined,
+        pageUrl: typeof window !== 'undefined' ? window.location.pathname : undefined,
         submittedAt: new Date().toISOString(),
         source: 'modal',
       };
@@ -551,7 +551,7 @@ export default function Modal({
       if (!result.ok) {
         setResultNotice({
           type: 'error',
-          text: result.message ?? result.error ?? MODAL_TEXT.errorFallback,
+          text: result.message,
         });
         return;
       }

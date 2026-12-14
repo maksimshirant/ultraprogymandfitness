@@ -16,69 +16,63 @@ export type ContactFormPayload = {
   source: string;
 };
 
-type SendFormResult = {
-  ok: boolean;
-  response?: Response;
-  data?: Record<string, unknown>;
-  error?: string;
-  message?: string;
-};
+type SendFormResult =
+  | { ok: true }
+  | { ok: false; message: string };
 
-const extractResponseData = async (response: Response) => {
-  const contentType = response.headers.get('content-type') ?? '';
+const UNCONFIRMED_MESSAGE = 'Не удалось подтвердить отправку заявки.';
+const FAILED_MESSAGE = 'Не удалось отправить заявку. Попробуйте позже.';
 
-  if (contentType.includes('application/json')) {
-    try {
-      return (await response.json()) as Record<string, unknown>;
-    } catch {
-      return {};
-    }
+const readJsonObject = async (response: Response): Promise<Record<string, unknown> | null> => {
+  const contentType = response.headers.get('content-type')?.split(';', 1)[0].trim().toLowerCase();
+  if (contentType !== 'application/json' && !contentType?.endsWith('+json')) {
+    return null;
   }
 
   try {
-    const text = await response.text();
-    return text ? ({ message: text } as Record<string, unknown>) : {};
+    const data: unknown = await response.json();
+    if (data !== null && typeof data === 'object' && !Array.isArray(data)) {
+      return data as Record<string, unknown>;
+    }
   } catch {
-    return {};
+    // A successful HTTP status alone does not confirm acceptance.
   }
+
+  return null;
 };
 
-export const sendForm = async (payload: ContactFormPayload): Promise<SendFormResult> => {
-  const endpoint = resolveEndpoint();
-
+export const sendForm = async (
+  payload: ContactFormPayload,
+  endpoint = resolveEndpoint()
+): Promise<SendFormResult> => {
   if (!endpoint) {
-    return {
-      ok: false,
-      error: 'missing_endpoint',
-      message: 'VITE_CONTACT_FORM_ENDPOINT не найден в .env (перезапустите dev-сервер)',
-    };
+    return { ok: false, message: FAILED_MESSAGE };
   }
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
-    body: JSON.stringify(payload),
-  });
+  let response: Response;
+  try {
+    response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    // The request may have reached the server even if its response was lost.
+    return { ok: false, message: UNCONFIRMED_MESSAGE };
+  }
 
-  const data = await extractResponseData(response);
+  if (!response.ok) {
+    return { ok: false, message: FAILED_MESSAGE };
+  }
 
-  const success =
-    response.ok &&
-    (data.success === true || data.ok === true || Object.keys(data).length === 0);
+  const data = await readJsonObject(response);
+  if (data && data.ok !== false && data.success !== false &&
+      (data.ok === true || data.success === true)) {
+    return { ok: true };
+  }
 
-  const message =
-    (data?.message as string | undefined) ??
-    (data?.error as string | undefined) ??
-    (success ? undefined : `HTTP ${response.status}`);
-
-  return {
-    ok: success,
-    response,
-    data,
-    message,
-    error: success ? undefined : message,
-  };
+  return { ok: false, message: UNCONFIRMED_MESSAGE };
 };
