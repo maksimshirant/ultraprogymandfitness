@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronsRight } from 'lucide-react';
 import { BalancedHeading } from '@/components/typography/BalancedHeading';
 import PublicAssetImage from '@/components/PublicAssetImage';
+import { MobileSectionLinks } from '@/widgets/header/ui/MobileBottomNavigation';
 import type { OpenModalHandler } from '@/types/modal';
 import './Hero.mobile.css';
 
@@ -131,14 +132,9 @@ export default function Hero({ onOpenModal }: HeroProps) {
             </button>
         </div>
         <p className="hero-mobile-note mt-3 text-[0.6875rem] leading-relaxed text-[#e2e8ee] sm:text-sm">Первое посещение бесплатно по записи.</p>
-        <p aria-hidden="true" className="hero-mobile-zones-title">Возможности клуба</p>
-        <ul aria-label="Возможности клуба" className="hero-mobile-zones mt-4 flex max-w-[60rem] flex-wrap justify-center gap-x-4 gap-y-1.5 border-t border-white/25 pt-3 text-center text-xs text-[#e2e8ee] sm:gap-x-6 lg:mt-7 lg:gap-x-8 lg:pt-4 lg:text-sm">
-          {HERO_TEXT.amenities.map((amenity, index) => (
-            <li key={amenity} className="whitespace-nowrap">
-              <span className="hero-mobile-zone-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              {amenity}
-            </li>
-          ))}
+        <MobileSectionLinks className="hero-mobile-links lg:hidden" />
+        <ul aria-label="Возможности клуба" className="hidden max-w-[60rem] flex-wrap justify-center gap-x-4 gap-y-1.5 border-t border-white/25 text-center text-[#e2e8ee] sm:gap-x-6 lg:mt-7 lg:flex lg:pt-4 lg:text-sm">
+          {HERO_TEXT.amenities.map((amenity) => <li key={amenity} className="whitespace-nowrap">{amenity}</li>)}
         </ul>
       </div>
     </section>

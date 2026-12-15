@@ -51,3 +51,22 @@ export function MobileBottomNavigation({ onHomeNavigation, isVisible = true }: M
     </nav>
   );
 }
+
+
+// The homepage links to the same destinations as the fixed mobile bar.
+export function MobileSectionLinks({ className }: { className?: string }) {
+  return (
+    <nav aria-label="Разделы сайта" className={className}>
+      <ul>
+        {MOBILE_NAV_ITEMS.filter(({ to }) => to !== '/').map(({ icon: Icon, label, to }) => (
+          <li key={to}>
+            <NavLink to={to} className="home-text-link flex min-h-11 items-center gap-3 font-semibold text-white">
+              <Icon className="h-5 w-5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+              {label}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

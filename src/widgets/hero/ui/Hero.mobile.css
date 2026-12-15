@@ -1,18 +1,9 @@
-.hero-mobile-zones-title,
-.hero-mobile-zone-number {
-  display: none;
-}
-
 @media (max-width: 1023px) {
   .home-hero .hero-mobile-layout {
     min-height: 100svh;
     justify-content: flex-start;
     padding-top: clamp(5.25rem, 11svh, 6.5rem);
     padding-bottom: max(4.5rem, calc(3.75rem + env(safe-area-inset-bottom)));
-  }
-
-  .home-hero .hero-overlay-layer {
-    background: linear-gradient(180deg, #05060ad9 0%, #05060a70 28%, #05060a48 48%, #05060ae0 76%, #05060a 100%);
   }
 
   /* Keep the same buttons and handlers, but present booking as the sole filled CTA. */
@@ -61,44 +52,12 @@
     height: 16px;
   }
 
-  .home-hero .hero-mobile-zones-title {
+  .home-hero .hero-mobile-links {
     order: 4;
-    display: block;
     width: min(100%, 340px);
     margin-top: auto;
-    padding: .5rem 0 .4375rem;
-    color: #a9c2d8;
-    font-size: .625rem;
-    font-weight: 750;
-    letter-spacing: .16em;
+    padding-top: .5rem;
     text-align: left;
-    text-transform: uppercase;
-  }
-
-  .home-hero .hero-mobile-zones {
-    order: 5;
-    width: min(100%, 340px);
-    flex-direction: column;
-    gap: 0;
-    margin-top: 0;
-    padding-top: 0;
-    text-align: left;
-  }
-
-  .home-hero .hero-mobile-zones li {
-    display: flex;
-    min-height: 26px;
-    align-items: center;
-    gap: .75rem;
-    border-bottom: 1px solid rgb(255 255 255 / .15);
-  }
-
-  .home-hero .hero-mobile-zone-number {
-    display: inline-block;
-    min-width: 1.125rem;
-    color: #a9c2d8;
-    font-size: .625rem;
-    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -108,5 +67,5 @@
   .home-hero .hero-mobile-area { margin-top: .5rem; }
   .home-hero .hero-mobile-booking { margin-top: .625rem; }
   .home-hero .hero-mobile-gallery { min-height: 38px; }
-  .home-hero .hero-mobile-zones li { min-height: 23px; }
+  .home-hero .hero-mobile-links .home-text-link { min-height: 40px; }
 }
