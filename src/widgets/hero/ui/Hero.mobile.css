@@ -1,0 +1,112 @@
+.hero-mobile-zones-title,
+.hero-mobile-zone-number {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .home-hero .hero-mobile-layout {
+    min-height: 100svh;
+    justify-content: flex-start;
+    padding-top: clamp(5.25rem, 11svh, 6.5rem);
+    padding-bottom: max(4.5rem, calc(3.75rem + env(safe-area-inset-bottom)));
+  }
+
+  .home-hero .hero-overlay-layer {
+    background: linear-gradient(180deg, #05060ad9 0%, #05060a70 28%, #05060a48 48%, #05060ae0 76%, #05060a 100%);
+  }
+
+  /* Keep the same buttons and handlers, but present booking as the sole filled CTA. */
+  .home-hero .hero-mobile-actions {
+    display: contents;
+  }
+
+  .home-hero .hero-mobile-booking {
+    order: 1;
+    max-width: 340px;
+    margin-top: 1rem;
+  }
+
+  .home-hero .hero-mobile-note {
+    order: 2;
+    margin-top: .5rem;
+  }
+
+  .home-hero .hero-mobile-gallery {
+    order: 3;
+    width: auto;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    gap: .375rem;
+    color: #e2e8ee;
+    font-size: .8125rem;
+    font-weight: 650;
+    text-transform: none;
+  }
+
+  .home-hero .hero-mobile-gallery .hero-cta-shape {
+    display: none;
+  }
+
+  .home-hero .hero-mobile-gallery .hero-cta-label {
+    flex: none;
+  }
+
+  .home-hero .hero-mobile-gallery .hero-cta-label > span {
+    width: auto;
+    transform: none;
+  }
+
+  .home-hero .hero-mobile-gallery svg:not(.hero-cta-shape) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .home-hero .hero-mobile-zones-title {
+    order: 4;
+    display: block;
+    width: min(100%, 340px);
+    margin-top: auto;
+    padding: .5rem 0 .4375rem;
+    color: #a9c2d8;
+    font-size: .625rem;
+    font-weight: 750;
+    letter-spacing: .16em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .home-hero .hero-mobile-zones {
+    order: 5;
+    width: min(100%, 340px);
+    flex-direction: column;
+    gap: 0;
+    margin-top: 0;
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .home-hero .hero-mobile-zones li {
+    display: flex;
+    min-height: 26px;
+    align-items: center;
+    gap: .75rem;
+    border-bottom: 1px solid rgb(255 255 255 / .15);
+  }
+
+  .home-hero .hero-mobile-zone-number {
+    display: inline-block;
+    min-width: 1.125rem;
+    color: #a9c2d8;
+    font-size: .625rem;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 650px) {
+  .home-hero .hero-mobile-layout { padding-top: 4.5rem; }
+  .home-hero .hero-mobile-kicker { margin-bottom: .4375rem; }
+  .home-hero .hero-mobile-area { margin-top: .5rem; }
+  .home-hero .hero-mobile-booking { margin-top: .625rem; }
+  .home-hero .hero-mobile-gallery { min-height: 38px; }
+  .home-hero .hero-mobile-zones li { min-height: 23px; }
+}
