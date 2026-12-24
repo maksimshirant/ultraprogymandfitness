@@ -53,7 +53,7 @@
     --ring: 0 0% 100%;
     --radius: 0.75rem;
     /* Corner radius for the flat action controls across the site. */
-    --control-radius: 4px;
+    --control-radius: 8px;
     --control-height: 3rem;
     --control-font-size: 0.875rem;
     --control-font-weight: 600;
@@ -473,7 +473,7 @@
 
   *,
   *::before,
-  *:not(.hero-cta-sheen)::after {
+  *::after {
     animation: none !important;
     transition: none !important;
   }
@@ -637,13 +637,13 @@
 .booking-modal .booking-option {
   min-height: var(--control-height);
   width: 100%;
-  border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 0;
-  background: transparent;
+  border: 1px solid #27313d;
+  border-radius: var(--control-radius);
+  background: #171f2a;
   color: #f3f4f6;
   box-shadow: none;
-  padding-block: var(--control-padding-y);
+  margin-block: 3px;
+  padding: var(--control-padding-y) var(--control-padding-x);
   font-family: inherit;
   font-size: var(--control-font-size);
   font-weight: var(--control-font-weight);
@@ -658,14 +658,15 @@
 }
 
 .booking-modal .booking-option-active {
-  border-bottom-color: #fff;
+  border-color: #647f95;
+  background: #23425e;
   color: #fff;
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine){
 
 .booking-modal .booking-option:hover {
-  border-bottom-color: #fff;
+  border-color: #647f95;
   color: #fff;
 }
 }
@@ -766,6 +767,20 @@
   transform-origin: left;
 }
 
+@media (max-width: 767px) {
+  #group-schedule h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+
+  #group-schedule h2 > span {
+    width: auto;
+    transform: none;
+  }
+}
+
 /* All action variants share typography and dimensions on every page and viewport. */
 .home-action,
 .home-secondary-action,
@@ -815,77 +830,11 @@
   }
 }
 
-.hero-cta-sheen {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  clip-path: polygon(8.24% 1.79%, 99.7% 1.79%, 99.7% 55.36%, 92.65% 98.21%, 0.3% 98.21%, 0.3% 51.79%);
-  pointer-events: none;
-}
-
-/* Repeat the booking sheen on every screen while respecting reduced motion. */
-@media (prefers-reduced-motion: no-preference) {
-  :is(.home-hero, #tryfree) .hero-cta-primary {
-    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease, transform 160ms ease-out;
-  }
-
-  .hero-cta-sheen::after {
-    content: '';
-    position: absolute;
-    inset-block: 0;
-    left: 0;
-    width: 40%;
-    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
-    opacity: 0;
-    transform: translateX(-150%) skewX(-18deg);
-    pointer-events: none;
-  }
-
-  .home-hero .hero-cta-sheen::after {
-    animation: home-booking-sheen 3s ease-in-out 1400ms infinite both;
-  }
-
-  #tryfree .hero-cta-primary[data-cta-visible="true"] .hero-cta-sheen::after {
-    animation: home-booking-sheen 3s ease-in-out 500ms infinite both;
-  }
-}
-
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.home-hero, #tryfree) .hero-cta-primary:hover {
-    transform: translateY(-2px);
-  }
-
-  :is(.home-hero, #tryfree) .hero-cta-primary:active {
-    transform: translateY(0);
-    transition-duration: 80ms;
-  }
-
-  :is(.home-hero, #tryfree) .hero-cta-primary:is(:hover, :focus-visible) .hero-cta-sheen::after {
-    animation-play-state: paused;
-    visibility: hidden;
-  }
-}
-
-@keyframes home-booking-sheen {
-  0% {
-    opacity: 0;
-    transform: translateX(-150%) skewX(-18deg);
-  }
-  7%, 26% {
-    opacity: 1;
-  }
-  37%, 100% {
-    opacity: 0;
-    transform: translateX(350%) skewX(-18deg);
-  }
-}
-
 .home-secondary-action,
 .btn-white,
 .home-mobile-action:not(.home-action):not(.btn-primary):not(.home-text-link) {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(5, 6, 10, 0.3);
+  border-color: #647f95;
+  background: #171f2a;
   color: #f3f4f6 !important;
 }
 
@@ -1002,7 +951,7 @@ nav .home-text-link[href^="tel:"] {
   box-shadow: none;
 }
 
-/* Hero actions follow the clipped silhouette and condensed labels of the reference. */
+/* Primary and secondary actions share the rounded schedule control style. */
 .hero-cta {
   position: relative;
   isolation: isolate;
@@ -1012,40 +961,33 @@ nav .home-text-link[href^="tel:"] {
   min-height: 56px;
   align-items: center;
   gap: 12px;
-  border: 0;
-  padding: 12px 20px 12px 30px;
-  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--control-radius);
+  padding: 12px 20px;
+  background: #171f2a;
   color: #fff;
-  font-size: clamp(1.0625rem, 4.8vw, 1.25rem);
-  font-weight: 900;
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.025em;
-  text-align: left;
-  text-transform: uppercase;
+  letter-spacing: normal;
+  text-align: center;
+  text-transform: none;
+  transition: background-color 180ms ease, border-color 180ms ease, opacity 180ms ease;
 }
 
 .hero-cta-shape {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  display: none;
 }
 
 .hero-cta-primary {
+  border-color: #647f95;
+  background: #23425e;
   color: #fff;
 }
 
-.hero-cta-primary .hero-cta-shape {
-  fill: #23425e;
-}
-
-.hero-cta-secondary .hero-cta-shape {
-  fill: rgba(5, 6, 10, 0.3);
-  stroke: #fff;
-  stroke-width: 1.5px;
-  stroke-linejoin: round;
+.hero-cta-secondary {
+  border-color: #647f95;
+  background: #171f2a;
 }
 
 .hero-cta-label {
@@ -1055,10 +997,9 @@ nav .home-text-link[href^="tel:"] {
 
 .hero-cta-label > span {
   display: block;
-  width: 133.333%;
-  transform: scaleX(0.75);
-  transform-origin: left;
-  white-space: nowrap;
+  width: auto;
+  transform: none;
+  white-space: normal;
 }
 
 .home-editorial .hero-cta-label > span,
@@ -1101,6 +1042,10 @@ nav .home-text-link[href^="tel:"] {
 
 /* Keep purchase and conditions together while the native details expand across the row. */
 @media (max-width: 767px) {
+  #group-directions .hero-cta {
+    padding-inline: 12px;
+  }
+
   #subscriptions .membership-purchase-action {
     width: 132px;
   }
@@ -1120,7 +1065,7 @@ nav .home-text-link[href^="tel:"] {
 #group-directions .hero-cta-label > span,
 #subscriptions .membership-purchase-action .hero-cta-label > span,
 .trainer-photo-card .hero-cta-label > span {
-  white-space: nowrap;
+  white-space: normal;
 }
 
 #group-directions .hero-cta > svg:not(.hero-cta-shape),
@@ -1131,8 +1076,9 @@ nav .home-text-link[href^="tel:"] {
 }
 
 .hero-cta > svg:not(.hero-cta-shape) {
-  width: 26px;
-  height: 26px;
+  display: none;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 
@@ -1145,13 +1091,54 @@ nav .home-text-link[href^="tel:"] {
   opacity: 0.8;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .hero-cta-primary:hover .hero-cta-shape {
-    fill: #01203c;
+.home-hero .hero-gallery-action {
+  justify-content: center;
+}
+
+.home-hero .hero-gallery-action .hero-cta-label {
+  flex: 0 1 auto;
+}
+
+.home-hero .hero-gallery-action > svg:not(.hero-cta-shape) {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .home-hero .hero-gallery-action {
+    min-height: 44px;
+    padding: 0;
+    color: #a4c7df;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+    border-color: transparent;
+    background: transparent;
   }
 
-  .hero-cta-secondary:hover .hero-cta-shape {
-    fill: rgba(255, 255, 255, 0.1);
+  .home-hero .hero-gallery-action .hero-cta-shape {
+    display: none;
+  }
+
+  .home-hero .hero-gallery-action .hero-cta-label > span {
+    width: auto;
+    transform: none;
+  }
+
+  .home-hero .hero-gallery-action > svg:not(.hero-cta-shape) {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-cta-primary:hover {
+    background: #2d516e;
+  }
+
+  .hero-cta-secondary:hover {
+    background: #253342;
   }
 }
 
@@ -1321,6 +1308,26 @@ nav .home-text-link[href^="tel:"] {
 }
 
 @media (max-width: 767px) {
+  .trainers-page-header,
+  .memberships-page-header {
+    padding-top: 6rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .trainers-page-header .club-page-title,
+  .memberships-page-header .club-page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: none;
+  }
+
+  .trainers-page-header .club-page-title > span,
+  .memberships-page-header .club-page-title > span {
+    width: auto;
+    transform: none;
+  }
+
   .direction-details-modal[data-slot="dialog-content"] {
     inset: 0;
     width: 100%;

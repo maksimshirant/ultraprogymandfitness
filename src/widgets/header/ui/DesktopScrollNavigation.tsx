@@ -27,7 +27,7 @@ export function DesktopScrollNavigation({
     <nav
       aria-label="Основная навигация"
       className={cn(
-        'fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-1 rounded-[1.75rem] border border-white/20 bg-white/[0.12] p-2 shadow-[0_16px_46px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-2xl transition-[transform,opacity] duration-500 ease-out',
+        'fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-1 rounded-[1.75rem] border border-[#354353] bg-[#171f2a] p-1 transition-[transform,opacity] duration-500 ease-out',
         isVisible ? '-translate-y-0 opacity-100' : 'pointer-events-none -translate-y-8 opacity-0'
       )}
     >
@@ -39,8 +39,8 @@ export function DesktopScrollNavigation({
           onClick={to === '/' ? onHomeNavigation : undefined}
           className={({ isActive }) =>
             cn(
-              'flex min-h-14 min-w-[4.75rem] flex-col items-center justify-center gap-1 rounded-[1.25rem] px-2 py-1.5 text-[10px] font-semibold transition-colors xl:min-w-[5.25rem] xl:text-xs',
-              isActive ? 'bg-white/[0.16] text-[#fff] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]' : 'text-gray-300 hover:bg-white/[0.07] hover:text-white'
+              'flex min-h-14 min-w-[4.75rem] flex-col items-center justify-center gap-1 rounded-[1.25rem] px-2 py-1.5 text-[10px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white xl:min-w-[5.25rem] xl:text-xs',
+              isActive ? 'bg-[#345875] text-white' : 'text-[#aebdca] hover:bg-white/[0.07] hover:text-white'
             )
           }
         >

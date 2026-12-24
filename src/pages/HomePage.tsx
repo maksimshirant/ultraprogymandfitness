@@ -106,10 +106,14 @@ export default function HomePage({ onOpenModal }: HomePageProps) {
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full" aria-hidden="true">
           <PublicAssetImage src={groupTrainingsBackground} alt="" loading="lazy" sizes="(max-width: 767px) 1200px, 100vw" showPlaceholder={false} pictureClassName="block h-full w-full" className="h-full w-full object-cover object-center opacity-75" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,15,0.2),rgba(10,10,15,0.4)_65%,#0a0a0f)]" />
+          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#101114] to-transparent md:hidden" />
         </div>
         <div className="mx-auto grid max-w-7xl grid-cols-1 px-4 sm:px-6 md:grid-cols-[1fr_auto] md:items-end lg:px-8">
           <div className="order-1 mb-10 min-w-0 md:mb-12">
-              <BalancedHeading as="h2" className="text-3xl font-semibold tracking-tight text-white md:text-4xl"><span>Групповые тренировки</span></BalancedHeading>
+              <Link to="/schedule#group-directions" className="flex items-center gap-2 text-[#fff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                <BalancedHeading as="h2" className="min-w-0 flex-1 text-3xl font-semibold tracking-tight text-white md:text-4xl"><span>Групповые тренировки</span></BalancedHeading>
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center"><ChevronRight className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" /></span>
+              </Link>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-white/80">Пилатес, сайкл, единоборства и другие направления.</p>
           </div>
           <div className="order-2 grid gap-8 md:order-3 md:col-span-2 md:grid-cols-2 md:gap-12">
@@ -130,21 +134,19 @@ export default function HomePage({ onOpenModal }: HomePageProps) {
               <span className="hero-cta-label"><span>Расписание занятий</span></span>
               <ChevronsRight aria-hidden="true" />
             </Link>
-            <Link to="/schedule#group-directions" className="hero-cta hero-cta-secondary min-w-0 justify-self-start md:order-2 md:mb-12 md:justify-self-end">
-              <svg className="hero-cta-shape" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,1 339,1 339,31 315,55 1,55 1,29" vectorEffect="non-scaling-stroke" /></svg>
-              <span className="hero-cta-label"><span>Все направления</span></span>
-              <ChevronsRight aria-hidden="true" />
-            </Link>
           </div>
           <p className="order-5 mt-4 text-sm leading-relaxed text-white/60 md:col-span-2">* Групповые занятия оплачиваются отдельно.</p>
         </div>
       </section>
 
       <section id="home-memberships" className="home-editorial relative py-16 md:py-24">
-        <div className="mx-auto grid max-w-7xl items-start gap-6 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-x-20 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-start gap-6 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-x-20 lg:px-8">
             <div className="contents md:block md:min-w-0">
               <div className="order-1">
-              <BalancedHeading as="h2" className="mb-6 text-3xl font-semibold tracking-tight text-white"><span>Абонементы</span></BalancedHeading>
+              <Link to="/memberships" className="mb-6 flex items-center gap-2 text-[#fff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                <BalancedHeading as="h2" className="min-w-0 flex-1 text-3xl font-semibold tracking-tight text-white"><span>Абонементы</span></BalancedHeading>
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center"><ChevronRight className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" /></span>
+              </Link>
               <p className="text-base leading-relaxed text-white/70">Доступ к тренажёрному залу, кардио, кроссфит-зоне и сауне.</p>
               </div>
 
@@ -184,11 +186,6 @@ export default function HomePage({ onOpenModal }: HomePageProps) {
                   ))}
                 </tbody>
               </table>
-              <Link to="/memberships" className="hero-cta hero-cta-secondary mt-5">
-                <svg className="hero-cta-shape" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,1 339,1 339,31 315,55 1,55 1,29" vectorEffect="non-scaling-stroke" /></svg>
-                <span className="hero-cta-label"><span>Все абонементы и условия</span></span>
-                <ChevronsRight aria-hidden="true" />
-              </Link>
             </div>
         </div>
       </section>
@@ -198,7 +195,10 @@ export default function HomePage({ onOpenModal }: HomePageProps) {
           <div className="grid grid-cols-1 border-t border-white/15 pt-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-end md:gap-x-5">
             <div className="order-1 mb-8">
               <div>
-                <BalancedHeading as="h2" className="text-3xl font-semibold tracking-tight text-white"><span>Тренеры</span></BalancedHeading>
+                <Link to="/trainers" className="flex items-center gap-2 text-[#fff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  <BalancedHeading as="h2" className="min-w-0 flex-1 text-3xl font-semibold tracking-tight text-white"><span>Тренеры</span></BalancedHeading>
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center"><ChevronRight className="h-6 w-6" strokeWidth={2.5} aria-hidden="true" /></span>
+                </Link>
                 <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">Персональные тренировки с опытными специалистами по силовой подготовке, оздоровительному тренингу и фитнес-диетологии.</p>
               </div>
             </div>
@@ -221,11 +221,6 @@ export default function HomePage({ onOpenModal }: HomePageProps) {
               ))}
             </div>
             <p className="order-3 mt-8 text-sm leading-relaxed text-white/60 md:order-4 md:col-span-2">* На индивидуальную тренировку необходимо записаться заранее. Занятия оплачиваются отдельно.</p>
-            <Link to="/trainers" className="hero-cta hero-cta-secondary order-4 mt-6 md:order-2 md:mb-8 md:mt-0 md:justify-self-end">
-              <svg className="hero-cta-shape" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,1 339,1 339,31 315,55 1,55 1,29" vectorEffect="non-scaling-stroke" /></svg>
-              <span className="hero-cta-label"><span>Все тренеры</span></span>
-              <ChevronsRight aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </section>

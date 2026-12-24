@@ -19,7 +19,7 @@ export function TrainerAvatar({ direction }: TrainerAvatarProps) {
         loading="lazy"
         fetchPriority="low"
         decoding="async"
-        sizes="48px"
+        sizes="(min-width: 768px) 80px, 48px"
         variantSuffix="thumb"
         deferUntilVisible
         pictureClassName="block h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white/[0.04]"

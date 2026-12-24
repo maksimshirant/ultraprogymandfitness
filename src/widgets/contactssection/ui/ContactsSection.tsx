@@ -1,4 +1,4 @@
-import { ArrowUpRight, ChevronsRight } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, ChevronsRight, Phone } from 'lucide-react';
 import { BalancedHeading } from '@/components/typography/BalancedHeading';
 
 const CONTACTS_TEXT = {
@@ -89,7 +89,7 @@ const CONTACTS_MAP_LINK = CONTACTS_SOCIALS.reviews.replace('/reviews/', '/');
 export default function ContactsSection() {
   return (
     <div id="contacts" className="club-page relative overflow-x-clip">
-      <header className="club-page-header mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <header className="club-page-header mx-auto hidden max-w-7xl px-4 sm:px-6 md:block lg:px-8">
         <BalancedHeading as="h1" className="club-page-title max-w-5xl"><span>{CONTACTS_TEXT.title}</span></BalancedHeading>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">{CONTACTS_TEXT.pageSubtitle}</p>
         <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
@@ -106,7 +106,44 @@ export default function ContactsSection() {
         </div>
       </header>
 
-      <section aria-labelledby="club-contacts-title" className="pb-16 md:pb-24">
+      <section aria-labelledby="mobile-contacts-title" className="mx-auto max-w-7xl px-4 pb-10 pt-24 sm:px-6 md:hidden">
+        <h1 id="mobile-contacts-title" className="text-[2rem] font-bold leading-tight tracking-tight text-[#fff]">{CONTACTS_TEXT.contactsTitle}</h1>
+        <div className="mt-6 rounded-xl bg-[#171f2a] p-4">
+          <p className="text-sm text-white/65">Адрес</p>
+          <address className="mt-2 text-base font-semibold not-italic leading-relaxed text-[#fff]">{CONTACTS_TEXT.address}</address>
+          <a href={CONTACTS_MAP_LINK} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-[#a4c7df] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            Открыть на карте<ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
+
+        <section className="mt-6" aria-labelledby="mobile-contact-phone">
+          <h2 id="mobile-contact-phone" className="text-lg font-semibold text-[#fff]">Связаться с клубом</h2>
+          <a href={CONTACTS_TEXT.phoneHref} className="flex min-h-14 items-center gap-3 border-b border-white/15 py-3 text-[#fff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            <Phone className="h-5 w-5 shrink-0 text-[#a4c7df]" aria-hidden="true" /><span className="min-w-0 flex-1 text-lg font-semibold">{CONTACTS_TEXT.phone}</span><ChevronRight className="h-5 w-5 shrink-0 text-white/60" aria-hidden="true" />
+          </a>
+        </section>
+
+        <section className="mt-6" aria-labelledby="mobile-contact-hours">
+          <h2 id="mobile-contact-hours" className="text-lg font-semibold text-[#fff]">Часы работы</h2>
+          <dl className="mt-1 divide-y divide-white/15 border-b border-white/15">
+            {CONTACTS_TEXT.schedule.map((slot) => (
+              <div key={slot.day} className="flex min-h-12 items-center justify-between gap-3 py-3 text-sm"><dt className="text-white/65">{slot.day}</dt><dd className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-[#fff]">{slot.time}</dd></div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="mt-6" aria-labelledby="mobile-contact-socials">
+          <h2 id="mobile-contact-socials" className="text-lg font-semibold text-[#fff]">Соцсети и отзывы</h2>
+          <div className="mt-1 divide-y divide-white/15 border-b border-white/15">
+            <a href={CONTACTS_SOCIALS.vk} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-3 py-3 text-sm font-semibold text-[#fff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{CONTACTS_TEXT.vkLabel}<span className="ml-auto text-right text-xs font-normal text-white/60">Страница клуба</span><ChevronRight className="h-5 w-5 shrink-0 text-white/60" aria-hidden="true" /></a>
+            <a href={CONTACTS_SOCIALS.telegram} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-3 py-3 text-sm font-semibold text-[#fff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{CONTACTS_TEXT.telegramLabel}<span className="ml-auto text-right text-xs font-normal text-white/60">Мы в Telegram</span><ChevronRight className="h-5 w-5 shrink-0 text-white/60" aria-hidden="true" /></a>
+            <a href={CONTACTS_SOCIALS.max} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center gap-3 py-3 text-sm font-semibold text-[#fff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{CONTACTS_TEXT.maxLabel}<span className="ml-auto text-right text-xs font-normal text-white/60">Мы в MAX</span><ChevronRight className="h-5 w-5 shrink-0 text-white/60" aria-hidden="true" /></a>
+            <a href={CONTACTS_SOCIALS.reviews} target="_blank" rel="noopener noreferrer" aria-label={CONTACTS_TEXT.reviewsAria} className="flex min-h-12 items-center gap-3 py-3 text-sm font-semibold text-[#fff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">{CONTACTS_TEXT.reviewsLabel}<span className="ml-auto text-right text-xs font-normal text-white/60">Яндекс Карты</span><ChevronRight className="h-5 w-5 shrink-0 text-white/60" aria-hidden="true" /></a>
+          </div>
+        </section>
+      </section>
+
+      <section aria-labelledby="club-contacts-title" className="hidden pb-16 md:block md:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="border-t border-white/15 pt-7">
             <BalancedHeading as="h2" className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
@@ -160,7 +197,7 @@ export default function ContactsSection() {
         </div>
       </section>
 
-      <section id="club-reviews" aria-labelledby="club-reviews-title" className="scroll-mt-28 pb-16 md:pb-24">
+      <section id="club-reviews" aria-labelledby="club-reviews-title" className="hidden scroll-mt-28 pb-16 md:block md:pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="border-t border-white/15 pt-7">
             <BalancedHeading as="h2" className="text-3xl font-semibold tracking-tight text-white md:text-4xl">

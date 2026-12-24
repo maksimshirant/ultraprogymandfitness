@@ -21,7 +21,7 @@ export function MobileBottomNavigation({ onHomeNavigation, isVisible = true }: M
     <nav
       aria-label="Основная навигация"
       className={cn(
-        'fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-[1.75rem] border border-white/20 bg-white/[0.12] p-1 shadow-[0_16px_46px_rgba(0,0,0,0.42),inset_0_1px_0_rgba(255,255,255,0.28)] backdrop-blur-2xl transition-[transform,opacity] duration-500 ease-out md:bottom-5 md:max-w-2xl md:p-1.5',
+        'fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-[1.75rem] border border-[#354353] bg-[#171f2a] p-1 transition-[transform,opacity] duration-500 ease-out md:bottom-5 md:max-w-2xl md:p-1.5',
         isVisible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-8 opacity-0'
       )}
     >
@@ -35,10 +35,10 @@ export function MobileBottomNavigation({ onHomeNavigation, isVisible = true }: M
             onClick={to === '/' ? onHomeNavigation : undefined}
             className={({ isActive }) =>
               cn(
-                'relative flex min-h-12 items-center justify-center rounded-[1.25rem] p-1 text-gray-300 transition-colors',
+                'relative flex min-h-12 items-center justify-center rounded-[1.25rem] p-1 text-[#aebdca] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-white',
                 isActive
-                  ? 'bg-white/[0.16] text-[#fff] shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
-                  : 'text-gray-300'
+                  ? 'bg-[#345875] text-white'
+                  : 'text-[#aebdca]'
               )
             }
           >

@@ -48,7 +48,6 @@ export default function TryFree({ onOpenModal }: TryFreeProps) {
             className="hero-cta hero-cta-primary lg:justify-self-end"
           >
             <svg className="hero-cta-shape" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,1 339,1 339,31 315,55 1,55 1,29" vectorEffect="non-scaling-stroke" /></svg>
-            <span className="hero-cta-sheen" aria-hidden="true" />
             <span className="hero-cta-label"><span>{TRY_FREE_TEXT.cta}</span></span>
             <ChevronsRight aria-hidden="true" />
           </button>

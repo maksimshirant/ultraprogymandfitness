@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ChevronsRight, Pause, Play } from 'lucide-react';
+import { ChevronDown, ChevronRight, ChevronsRight } from 'lucide-react';
 import { BalancedHeading } from '@/components/typography/BalancedHeading';
 import PublicAssetImage from '@/components/PublicAssetImage';
 import type { OpenModalHandler } from '@/types/modal';
@@ -10,86 +9,12 @@ interface HeroProps {
 
 
 const HERO_TEXT = {
-  area: '2 ЭТАЖА / 1800 М²',
-  amenities: [
-    'Кардиозона / Кроссфит / Единоборства',
-    'Сауна / Детская зона / Групповые тренировки',
-  ],
   cta: 'Записаться на тренировку',
   galleryCta: 'Посмотреть клуб',
 } as const;
 
-const HERO_SLIDES = [
-  { src: `${import.meta.env.BASE_URL}sections/hero-gym-gray-desktop.png`, mobileSrc: `${import.meta.env.BASE_URL}sections/hero-gym-gray-mobile.png`, label: 'Тренажёрный зал', position: 'center' },
-  { src: `${import.meta.env.BASE_URL}sections/hero-cardio.png`, mobileSrc: `${import.meta.env.BASE_URL}sections/hero-cardio-mobile.png`, label: 'Кардиозона', position: 'center' },
-  { src: `${import.meta.env.BASE_URL}sections/hero-functional.png`, mobileSrc: `${import.meta.env.BASE_URL}sections/hero-functional-mobile.png`, label: 'Функциональная зона', position: 'center' },
-] as const;
-
-// Introduces the club over a controllable slideshow of its existing photos.
+// Introduces the club using its existing photos.
 export default function Hero({ onOpenModal }: HeroProps) {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [loadedSlides, setLoadedSlides] = useState(() => HERO_SLIDES.map(() => false));
-  const [isPaused, setIsPaused] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  const [isPageVisible, setIsPageVisible] = useState(() =>
-    typeof document === 'undefined' || document.visibilityState !== 'hidden',
-  );
-  const [isHeroVisible, setIsHeroVisible] = useState(true);
-  const heroRef = useRef<HTMLElement>(null);
-
-  // Stops automatic movement when the visitor enables reduced motion or hides the tab.
-  useEffect(() => {
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    // Applies a newly enabled reduced-motion preference without overriding manual pause.
-    const handleMotionPreference = (event: MediaQueryListEvent) => {
-      if (event.matches) setIsPaused(true);
-    };
-    // Avoids advancing slides while the document is in the background.
-    const handleVisibilityChange = () => setIsPageVisible(document.visibilityState !== 'hidden');
-
-    motionPreference.addEventListener('change', handleMotionPreference);
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => {
-      motionPreference.removeEventListener('change', handleMotionPreference);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
-  }, []);
-
-  // Suspends the slideshow after the first screen scrolls out of view.
-  useEffect(() => {
-    if (!heroRef.current || !('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsHeroVisible(entry.isIntersecting);
-    });
-    observer.observe(heroRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  // Advances only to a loaded photo and gives every selected frame a full six seconds.
-  useEffect(() => {
-    if (isPaused || !isPageVisible || !isHeroVisible) return;
-    const nextSlide = (activeSlide + 1) % HERO_SLIDES.length;
-    if (!loadedSlides[nextSlide]) return;
-
-    const timeoutId = window.setTimeout(() => setActiveSlide(nextSlide), 6000);
-    return () => window.clearTimeout(timeoutId);
-  }, [activeSlide, loadedSlides, isPaused, isPageVisible, isHeroVisible]);
-
-  // Keeps the current frame visible until a background photo has finished loading.
-  const markSlideLoaded = (index: number) => {
-    setLoadedSlides((previous) => previous[index]
-      ? previous
-      : previous.map((isLoaded, slideIndex) => slideIndex === index || isLoaded));
-  };
-
-  // Manual selection pauses autoplay so the chosen photo stays on screen.
-  const selectSlide = (index: number) => {
-    if (!loadedSlides[index]) return;
-    setActiveSlide(index);
-    setIsPaused(true);
-  };
-
   // Moves visitors directly to the club photo gallery.
   const handleScrollToGallery = () => {
     document.getElementById('flors-anchor')?.scrollIntoView({
@@ -99,70 +24,53 @@ export default function Hero({ onOpenModal }: HeroProps) {
   };
 
   return (
-    <section ref={heroRef} onFocusCapture={(event) => {
-      if (!(event.target instanceof HTMLElement && event.target.closest('[data-slide-autoplay]'))) {
-        setIsPaused(true);
-      }
-    }} aria-label="UltraPro: фотографии клуба" className="home-hero relative flex min-h-[100svh] items-center overflow-hidden bg-[#05060a]">
+    <section aria-label="UltraPro: фотографии клуба" className="home-hero relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#05060a] md:flex-row md:items-center">
       <div className="hero-media-layer pointer-events-none absolute inset-0" aria-hidden="true">
-        {HERO_SLIDES.map((slide, index) => (index === 0 || loadedSlides[index - 1]) && (
-          <div key={slide.src} className="hero-slide absolute inset-0" style={{ opacity: index === activeSlide ? 1 : 0 }}>
-            <PublicAssetImage src={slide.src} mobileSrc={slide.mobileSrc} alt="" loading="eager" fetchPriority={index === 0 ? 'high' : 'low'} sizes="(max-aspect-ratio: 1672/941) 178vh, 100vw" showPlaceholder={false} onLoad={() => markSlideLoaded(index)} pictureClassName="block h-full w-full" className="h-full w-full object-cover" style={{ objectPosition: slide.position }} />
-          </div>
-        ))}
+        <PublicAssetImage src={`${import.meta.env.BASE_URL}sections/hero-gym-gray-desktop.png`} mobileSrc={`${import.meta.env.BASE_URL}sections/hero-gym-gray-mobile.png`} alt="" loading="eager" fetchPriority="high" sizes="(max-aspect-ratio: 1672/941) 178vh, 100vw" showPlaceholder={false} pictureClassName="block h-full w-full" className="h-full w-full object-cover object-center" />
       </div>
-      <div className="hero-overlay-layer pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(5,6,10,0.68)_0%,rgba(5,6,10,0.4)_45%,rgba(5,6,10,0.08)_100%)]" />
+      <div className="hero-overlay-layer pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,6,10,0.08)_20%,rgba(5,6,10,0.52)_55%,#05060a_100%)] md:bg-[linear-gradient(90deg,rgba(5,6,10,0.68)_0%,rgba(5,6,10,0.4)_45%,rgba(5,6,10,0.08)_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05060a] to-transparent" />
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col px-4 pt-28 pb-36 sm:px-6 md:block md:min-h-0 md:pt-36 lg:px-8 lg:pt-36 lg:pb-40">
-        <div className="flex w-full flex-1 flex-col md:block">
-          <p className="mb-6 text-[clamp(1rem,4.5vw,1.5rem)] font-black leading-[1.08] tracking-[-0.055em] text-[#fff]">
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-none flex-col px-4 pt-24 pb-5 sm:px-6 md:block md:pt-36 md:pb-36 lg:px-8 lg:pt-36 lg:pb-40">
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#05060a] to-transparent md:hidden" aria-hidden="true" />
+        <div className="relative flex w-full flex-col">
+          <p className="mb-3 text-[clamp(1rem,4.5vw,1.5rem)] font-black leading-[1.08] tracking-[-0.055em] text-[#fff] md:mb-6">
             <span className="block w-[142.857%] origin-left scale-x-[0.7] whitespace-nowrap uppercase">Фитнес-клуб UltraPro в Волжском</span>
           </p>
           <BalancedHeading as="h1" className="text-[min(14vw,12rem)] font-black leading-[1.08] tracking-[-0.035em] text-[#fff]">
             <span className="block w-[142.857%] origin-left scale-x-[0.7] whitespace-nowrap uppercase">ТВОЕ ВРЕМЯ<br />СТАТЬ СИЛЬНЕЕ</span>
           </BalancedHeading>
-          <div className="mt-6 max-w-3xl text-[#fff]">
-            <p className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">{HERO_TEXT.area}</p>
-            <div className="mt-2 text-sm leading-relaxed sm:text-base">
-              {HERO_TEXT.amenities.map((amenity) => (
-                <p key={amenity}>{amenity}</p>
-              ))}
+          <div className="mt-2 text-sm text-white/80 md:hidden">Тренируйся в своём ритме.</div>
+          <div className="order-3 mt-5 w-full max-w-xl text-[#fff] md:order-none md:mt-8">
+            <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70"><span className="h-px w-5 bg-[#a4c7df]" aria-hidden="true" />Пространство UltraPro</p>
+            <div className="mt-3 grid grid-cols-[1.3fr_0.7fr_0.9fr]">
+              <div className="min-w-0 pr-2"><p className="whitespace-nowrap text-[clamp(1.35rem,6vw,2rem)] font-bold leading-tight md:text-4xl">1 800 <span className="text-sm font-semibold text-[#a4c7df]">м²</span></p><p className="mt-1 text-[11px] text-white/70 md:text-sm">для тренировок</p></div>
+              <div className="min-w-0 border-l border-white/25 px-3"><p className="text-[clamp(1.35rem,6vw,2rem)] font-bold leading-tight md:text-4xl">2</p><p className="mt-1 text-[11px] text-white/70 md:text-sm">этажа</p></div>
+              <div className="min-w-0 border-l border-white/25 pl-3"><p className="text-[clamp(1.35rem,6vw,2rem)] font-bold leading-tight md:text-4xl">50+</p><p className="mt-1 text-[11px] text-white/70 md:text-sm">тренажёров</p></div>
             </div>
           </div>
-          <div className="mt-12 flex flex-col items-start gap-3 md:flex-row md:flex-wrap md:items-center md:gap-7">
+          <div className="order-2 mt-4 flex flex-col items-start gap-3 md:order-none md:mt-12 md:flex-row md:flex-wrap md:items-center md:gap-x-7 md:gap-y-3">
             <button type="button" onClick={() => onOpenModal({ topic: 'free_trial' })} className="hero-cta hero-cta-primary">
               <svg className="hero-cta-shape" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,1 339,1 339,31 315,55 1,55 1,29" vectorEffect="non-scaling-stroke" /></svg>
-              <span className="hero-cta-sheen" aria-hidden="true" />
               <span className="hero-cta-label"><span>{HERO_TEXT.cta} *</span></span>
               <ChevronsRight aria-hidden="true" />
             </button>
-            <button type="button" onClick={handleScrollToGallery} className="hero-cta hero-cta-secondary">
+            <p className="order-2 whitespace-nowrap text-[clamp(8px,2.9vw,10px)] tracking-[-0.02em] text-white/70 md:order-3 md:basis-full md:whitespace-normal md:text-sm md:tracking-normal">*Первое посещение бесплатно, по предварительной записи.</p>
+            <button type="button" onClick={handleScrollToGallery} className="hero-cta hero-cta-secondary hero-gallery-action !hidden order-3 md:!flex md:order-2">
               <svg className="hero-cta-shape" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,1 339,1 339,31 315,55 1,55 1,29" vectorEffect="non-scaling-stroke" /></svg>
               <span className="hero-cta-label"><span>{HERO_TEXT.galleryCta}</span></span>
-              <ChevronsRight aria-hidden="true" />
-            </button>
-          </div>
-          <p className="mt-3 text-sm text-white/70">*Первое посещение бесплатно, по предварительной записи.</p>
-        </div>
-      </div>
-      <div className="absolute inset-x-0 bottom-20 z-20 sm:bottom-24 lg:bottom-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-x-4 gap-y-2 px-4 sm:px-6 lg:px-8">
-          <div role="group" aria-label="Управление слайд-шоу" className="flex items-center gap-1">
-            <button type="button" onClick={() => selectSlide((activeSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)} disabled={!loadedSlides[(activeSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length]} aria-label="Предыдущее фото" className="hero-slide-control"><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>
-            <div className="hidden sm:flex">
-            {HERO_SLIDES.map((slide, index) => (
-              <button key={slide.src} type="button" onClick={() => selectSlide(index)} disabled={!loadedSlides[index]} aria-label={`Фото ${index + 1}: ${slide.label}`} aria-pressed={index === activeSlide} className="hero-slide-control">
-                <span className={index === activeSlide ? 'h-0.5 w-5 bg-white' : 'h-0.5 w-5 bg-white/40'} />
-              </button>
-            ))}
-            </div>
-            <button type="button" onClick={() => selectSlide((activeSlide + 1) % HERO_SLIDES.length)} disabled={!loadedSlides[(activeSlide + 1) % HERO_SLIDES.length]} aria-label="Следующее фото" className="hero-slide-control"><ChevronRight className="h-5 w-5" aria-hidden="true" /></button>
-            <button type="button" data-slide-autoplay onClick={() => setIsPaused((previous) => !previous)} aria-label={isPaused ? 'Включить автосмену фото' : 'Приостановить автосмену фото'} aria-pressed={!isPaused} className="hero-slide-control">
-              {isPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+              <ChevronDown aria-hidden="true" />
             </button>
           </div>
         </div>
       </div>
+      <button type="button" onClick={handleScrollToGallery} className="relative z-10 flex min-h-56 w-full flex-1 flex-col items-start overflow-hidden px-4 pt-6 pb-24 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:px-6 md:hidden">
+        <PublicAssetImage src={`${import.meta.env.BASE_URL}sections/hero-functional-mobile.png`} alt="" loading="lazy" sizes="100vw" showPlaceholder={false} pictureClassName="absolute inset-0 block h-full w-full" className="h-full w-full object-cover object-center" />
+        <span className="absolute inset-0 bg-[linear-gradient(180deg,#05060a_0%,rgba(5,6,10,0.5)_26%,rgba(5,6,10,0.52)_55%,#05060a_100%)]" aria-hidden="true" />
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#05060a] via-[#05060a]/60 to-transparent" aria-hidden="true" />
+        <span className="relative block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">Клуб изнутри</span>
+        <span className="relative mt-3 block w-full overflow-hidden text-2xl font-black uppercase leading-[1.05] tracking-tight text-[#fff]"><span className="block w-[142.857%] origin-left scale-x-[0.7]">Больше,<br />чем просто зал</span></span>
+        <span className="relative mt-3 flex w-full items-center justify-between gap-3 text-sm font-semibold text-[#a4c7df]">{HERO_TEXT.galleryCta}<ChevronRight className="h-5 w-5" aria-hidden="true" /></span>
+      </button>
     </section>
   );
 }

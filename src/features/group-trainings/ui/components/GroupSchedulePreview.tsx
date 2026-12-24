@@ -1,81 +1,65 @@
-import { ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { GROUP_TRAININGS_TEXT, HERO_SCHEDULE_ROWS } from '@/features/group-trainings/model/constants';
+import { HERO_SCHEDULE_ROWS } from '@/features/group-trainings/model/constants';
+import type { GroupDirection } from '@/content/groupDirections';
 
 interface GroupSchedulePreviewProps {
-  expandedScheduleDays: string[];
-  toggleScheduleDay: (dayId: string) => void;
+  openDirectionDetails: (direction: GroupDirection) => void;
 }
 
 // Keeps the day toggles and lesson columns aligned at every screen width.
-export function GroupSchedulePreview({ expandedScheduleDays, toggleScheduleDay }: GroupSchedulePreviewProps) {
+export function GroupSchedulePreview({ openDirectionDetails }: GroupSchedulePreviewProps) {
+  const [selectedDayId, setSelectedDayId] = useState(HERO_SCHEDULE_ROWS[0].id);
+  const selectedDay = HERO_SCHEDULE_ROWS.find((day) => day.id === selectedDayId) ?? HERO_SCHEDULE_ROWS[0];
+  const dayNames = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота', 'Воскресенье'];
+
   return (
     <div className="relative">
       <div className="relative">
         <h2 className="text-3xl font-semibold tracking-tight text-white md:text-4xl"><span>Расписание занятий</span></h2>
         <p className="mt-3 text-sm text-white/65">Выберите день, чтобы посмотреть время занятий и тренеров.</p>
 
-        <div className="mt-7 grid grid-cols-[3rem_minmax(0,1fr)] border-y border-white/15 py-3 text-xs font-medium text-white/60 sm:grid-cols-[5rem_minmax(0,1fr)]">
-          <span className="self-center text-center">{GROUP_TRAININGS_TEXT.heroScheduleColumnDay}</span>
-          <div className="grid grid-cols-[5.75rem_minmax(0,1fr)] gap-3 px-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:px-5">
-            <span>{GROUP_TRAININGS_TEXT.heroScheduleColumnTime}</span>
-            <span>{GROUP_TRAININGS_TEXT.heroScheduleColumnDirection}</span>
+        <div className="mt-6 max-w-4xl md:mt-8">
+          <div className="grid grid-cols-7 gap-1 md:gap-2" role="group" aria-label="Дни недели">
+            {HERO_SCHEDULE_ROWS.map((day) => (
+              <button
+                key={day.id}
+                type="button"
+                onClick={() => setSelectedDayId(day.id)}
+                aria-pressed={day.id === selectedDayId}
+                className={cn('min-h-11 rounded-md border text-xs font-medium transition-colors md:min-h-14 md:text-sm', day.id === selectedDayId ? 'border-[#647f95] bg-[#23425e] text-white' : 'border-[#27313d] bg-[#171f2a] text-white/70')}
+              >
+                {day.day}
+              </button>
+            ))}
           </div>
-        </div>
-
-        <div>
-          <div className="divide-y divide-white/15 border-b border-white/15">
-            {HERO_SCHEDULE_ROWS.map((group) => {
-              const isDayExpanded = expandedScheduleDays.includes(group.id);
-
+          <div className="mt-6 flex items-baseline justify-between gap-3 border-b border-white/15 pb-3">
+            <h3 className="text-lg font-semibold text-white">{dayNames[HERO_SCHEDULE_ROWS.indexOf(selectedDay)]}</h3>
+            <span className="text-xs text-white/60">Занятий: {selectedDay.rows.length}</span>
+          </div>
+          <div className="divide-y divide-white/10 border-b border-white/15">
+            {selectedDay.rows.length === 0 ? <p className="py-5 text-sm text-white/60">На этот день занятий нет.</p> : null}
+            {selectedDay.rows.map((row) => {
+              const matchesDirection = row.displayText === row.direction.text;
               return (
-                <div
-                  key={group.id}
-                  className="grid grid-cols-[3rem_minmax(0,1fr)] sm:grid-cols-[5rem_minmax(0,1fr)]"
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isDayExpanded}
-                    aria-controls={`schedule-${group.id}`}
-                    onClick={() => toggleScheduleDay(group.id)}
-                    className="flex min-h-16 flex-col items-center justify-center gap-2 border-r border-white/15 px-1 py-4 text-center transition-colors sm:px-3 lg:hover:bg-white/[0.04]"
-                  >
-                    <span className="whitespace-pre-line text-sm font-semibold leading-tight text-white">{group.day}</span>
-                    <ChevronDown className={cn('h-4 w-4 text-gray-300 transition-transform duration-300', isDayExpanded && 'rotate-180')} />
-                    {group.date ? <span className="text-[11px] text-gray-400 sm:text-xs">{group.date}</span> : null}
-                  </button>
-
-                  <div id={`schedule-${group.id}`} className="divide-y divide-white/10">
-                    {isDayExpanded ? (
-                      group.rows.map((row) => (
-                        <div
-                          key={row.id}
-                          className="grid grid-cols-[5.75rem_minmax(0,1fr)] gap-3 px-3 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:px-5"
-                        >
-                          <span className="text-xs tabular-nums text-white/70 sm:text-sm">{row.time}</span>
-                          <div className="min-w-0">
-                            <p className="text-sm font-medium leading-snug text-white">{row.displayText}</p>
-                            {row.displayTrainer ? <p className="mt-1 text-xs text-white/60 sm:text-sm">{row.displayTrainer}</p> : null}
-                          </div>
-                        </div>
-                      ))
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => toggleScheduleDay(group.id)}
-                        aria-expanded={false}
-                        aria-controls={`schedule-${group.id}`}
-                        className="min-h-16 w-full px-3 py-4 text-left text-sm text-white/60 transition-colors sm:px-5 lg:hover:text-white"
-                      >
-                        Нажмите, чтобы раскрыть
-                      </button>
-                    )}
-                  </div>
+                <div key={row.id} className="flex min-h-16 items-center gap-3 py-3 md:min-h-20 md:gap-6">
+                  <span className="w-20 shrink-0 text-xs tabular-nums text-white/70 md:w-28 md:text-sm">{row.time}</span>
+                  {matchesDirection ? (
+                    <button type="button" onClick={() => openDirectionDetails(row.direction)} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left">
+                      <span className="min-w-0 flex-1"><span className="block text-sm font-semibold leading-snug text-white">{row.displayText}</span>{row.displayTrainer ? <span className="mt-1 block text-xs text-white/60">{row.displayTrainer}</span> : null}</span>
+                      <ChevronRight className="h-4 w-4 shrink-0 text-white/60" aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <div className="min-w-0 flex-1"><p className="text-sm font-semibold leading-snug text-white">{row.displayText}</p>{row.displayTrainer ? <p className="mt-1 text-xs text-white/60">{row.displayTrainer}</p> : null}</div>
+                  )}
                 </div>
               );
             })}
           </div>
+          <p className="mt-5 text-xs leading-relaxed text-white/60">* Групповые занятия оплачиваются отдельно.</p>
         </div>
+
       </div>
     </div>
   );
