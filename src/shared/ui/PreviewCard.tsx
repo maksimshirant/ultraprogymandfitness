@@ -51,7 +51,7 @@ export default function PreviewCard({
           <div className="mt-7 lg:mt-5">
             <Link
               to={route}
-              className="btn-primary inline-flex max-w-full items-center justify-center px-7 py-4 text-center text-base text-white sm:px-8 sm:py-4 sm:text-lg lg:px-5 lg:py-2.5 lg:text-sm xl:px-6"
+              className="btn-primary inline-flex max-w-full items-center justify-center px-5 py-2.5 text-center text-base text-white sm:text-lg lg:text-sm"
             >
               {buttonLabel}
             </Link>

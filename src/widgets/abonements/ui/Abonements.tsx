@@ -118,7 +118,7 @@ export default function Abonements({ onOpenModal }: AbonementsProps) {
               </div>
               <div className="shrink-0 border-t border-white/15 px-5 py-4 sm:px-8 sm:py-5">
                 <DialogClose asChild>
-                  <button type="button" onClick={() => { bookingFromDetailsRef.current = true; onOpenModal({ topic: selectedMembership.topicValue, membershipId: selectedMembership.id }); }} className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-[#23425e] px-6 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto">Приобрести</button>
+                  <button type="button" onClick={() => { bookingFromDetailsRef.current = true; onOpenModal({ topic: selectedMembership.topicValue, membershipId: selectedMembership.id }); }} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#23425e] px-6 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Приобрести</button>
                 </DialogClose>
               </div>
             </>

@@ -106,7 +106,7 @@ export default function HomePage({ onOpenModal }: HomePageProps) {
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-full" aria-hidden="true">
           <PublicAssetImage src={groupTrainingsBackground} alt="" loading="lazy" sizes="(max-width: 767px) 1200px, 100vw" showPlaceholder={false} pictureClassName="block h-full w-full" className="h-full w-full object-cover object-center opacity-75" />
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,10,15,0.2),rgba(10,10,15,0.4)_65%,#0a0a0f)]" />
-          <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#101114] to-transparent md:hidden" />
+          <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#05060a] to-transparent" />
         </div>
         <div className="mx-auto grid max-w-7xl grid-cols-1 px-4 sm:px-6 md:grid-cols-[1fr_auto] md:items-end lg:px-8">
           <div className="order-1 mb-10 min-w-0 md:mb-12">
@@ -215,7 +215,7 @@ export default function HomePage({ onOpenModal }: HomePageProps) {
                     <p className="mt-2 text-sm text-white/70">{trainer.role ?? 'Персональный тренер'}</p>
                     <p className="mt-3 text-sm leading-relaxed text-white/70">{trainer.summary}</p>
                     <p className="mt-3 text-sm text-white/60">{trainer.experience}</p>
-                    <button type="button" onClick={() => onOpenModal({ topic: 'personal', trainer: trainer.name })} className="home-text-link mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white">Запись</button>
+                    <button type="button" onClick={() => onOpenModal({ topic: 'personal', trainer: trainer.name })} className="hero-cta hero-cta-primary mt-4">Запись</button>
                   </div>
                 </article>
               ))}

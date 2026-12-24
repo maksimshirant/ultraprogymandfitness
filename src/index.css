@@ -658,14 +658,14 @@
 }
 
 .booking-modal .booking-option-active {
-  border-color: #647f95;
+  border-color: transparent;
   background: #23425e;
   color: #fff;
 }
 
 @media (min-width: 1024px) and (hover: hover) and (pointer: fine){
 
-.booking-modal .booking-option:hover {
+.booking-modal .booking-option:not(.booking-option-active):hover {
   border-color: #647f95;
   color: #fff;
 }
@@ -819,17 +819,6 @@
   color: #fff !important;
 }
 
-/* Preserve the increased desktop sizing; mobile uses the original angled controls. */
-@media (min-width: 1024px) {
-  .home-hero .hero-cta,
-  #tryfree .hero-cta {
-    width: 340px;
-    min-height: 56px;
-    padding: 14px 28px;
-    font-size: 16px;
-  }
-}
-
 .home-secondary-action,
 .btn-white,
 .home-mobile-action:not(.home-action):not(.btn-primary):not(.home-text-link) {
@@ -955,15 +944,15 @@ nav .home-text-link[href^="tel:"] {
 .hero-cta {
   position: relative;
   isolation: isolate;
-  display: flex;
-  width: 100%;
+  display: inline-flex;
+  width: fit-content;
   max-width: 100%;
-  min-height: 56px;
+  min-height: 44px;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   border: 1px solid transparent;
   border-radius: var(--control-radius);
-  padding: 12px 20px;
+  padding: 10px 20px;
   background: #171f2a;
   color: #fff;
   font-size: 15px;
@@ -979,20 +968,55 @@ nav .home-text-link[href^="tel:"] {
   display: none;
 }
 
+/* Sweep a subtle highlight across the free-trial actions when motion is enabled. */
+@media (prefers-reduced-motion: no-preference) {
+  #tryfree .hero-cta-primary {
+    overflow: hidden;
+  }
+
+  .hero-ticket::after,
+  #tryfree .hero-cta-primary::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    z-index: 1;
+    width: 40%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    opacity: 0;
+    transform: translateX(-150%) skewX(-18deg);
+  }
+
+  .hero-ticket::after {
+    animation: home-booking-sheen 3s ease-in-out 1400ms infinite both;
+  }
+
+  #tryfree .hero-cta-primary[data-cta-visible="true"]::after {
+    animation: home-booking-sheen 3s ease-in-out 500ms infinite both;
+  }
+}
+
+@keyframes home-booking-sheen {
+  0% { opacity: 0; transform: translateX(-150%) skewX(-18deg); }
+  7%, 26% { opacity: 1; }
+  37%, 100% { opacity: 0; transform: translateX(350%) skewX(-18deg); }
+}
+
 .hero-cta-primary {
-  border-color: #647f95;
+  border-color: transparent;
   background: #23425e;
   color: #fff;
 }
 
 .hero-cta-secondary {
-  border-color: #647f95;
+  border-color: transparent;
   background: #171f2a;
 }
 
 .hero-cta-label {
   min-width: 0;
-  flex: 1;
+  flex: 0 1 auto;
 }
 
 .hero-cta-label > span {
@@ -1011,10 +1035,10 @@ nav .home-text-link[href^="tel:"] {
 
 .direction-details-modal .hero-cta,
 .booking-modal .modal-submit-button {
-  width: 240px;
+  width: fit-content;
   min-height: 48px;
   gap: 8px;
-  padding: 10px 16px 10px 24px;
+  padding: 10px 20px;
   font-size: 16px;
 }
 
@@ -1028,26 +1052,18 @@ nav .home-text-link[href^="tel:"] {
 #group-directions .hero-cta,
 #subscriptions .membership-purchase-action,
 .trainer-photo-card .hero-cta {
-  width: 180px;
+  width: fit-content;
   min-height: 44px;
   flex-shrink: 0;
   gap: 6px;
-  padding: 10px 12px 10px 18px;
+  padding: 10px 18px;
   font-size: 14px;
-}
-
-.trainer-photo-card .hero-cta-primary {
-  width: 132px;
 }
 
 /* Keep purchase and conditions together while the native details expand across the row. */
 @media (max-width: 767px) {
   #group-directions .hero-cta {
     padding-inline: 12px;
-  }
-
-  #subscriptions .membership-purchase-action {
-    width: 132px;
   }
 
   #subscriptions .membership-actions .membership-purchase-action {
@@ -1139,12 +1155,6 @@ nav .home-text-link[href^="tel:"] {
 
   .hero-cta-secondary:hover {
     background: #253342;
-  }
-}
-
-@media (min-width: 768px) {
-  .hero-cta {
-    width: 340px;
   }
 }
 

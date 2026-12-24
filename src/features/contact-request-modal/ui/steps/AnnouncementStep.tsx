@@ -23,7 +23,7 @@ export function AnnouncementStep({ announcement, onClose }: AnnouncementStepProp
         ))}
       </div>
 
-      <button type="button" onClick={onClose} className="btn-primary mt-8 w-full text-white">
+      <button type="button" onClick={onClose} className="btn-primary mt-8 text-white">
         {announcement.closeButtonLabel}
       </button>
     </div>

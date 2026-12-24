@@ -14,7 +14,7 @@ export function ResultStep({ resultNotice, onResetError }: ResultStepProps) {
         {resultNotice?.type === 'success' ? (
           <p className="mt-3 text-sm text-gray-300">{MODAL_TEXT.successHint}</p>
         ) : (
-          <button type="button" onClick={onResetError} className="btn-primary mt-6 w-full text-white">
+          <button type="button" onClick={onResetError} className="btn-primary mt-6 text-white">
             {MODAL_TEXT.returnToForm}
           </button>
         )}

@@ -28,7 +28,7 @@ export function GroupSchedulePreview({ openDirectionDetails }: GroupSchedulePrev
                 type="button"
                 onClick={() => setSelectedDayId(day.id)}
                 aria-pressed={day.id === selectedDayId}
-                className={cn('min-h-11 rounded-md border text-xs font-medium transition-colors md:min-h-14 md:text-sm', day.id === selectedDayId ? 'border-[#647f95] bg-[#23425e] text-white' : 'border-[#27313d] bg-[#171f2a] text-white/70')}
+                className={cn('min-h-11 rounded-md border text-xs font-medium transition-colors md:min-h-14 md:text-sm', day.id === selectedDayId ? 'border-transparent bg-[#23425e] text-white' : 'border-[#27313d] bg-[#171f2a] text-white/70')}
               >
                 {day.day}
               </button>
