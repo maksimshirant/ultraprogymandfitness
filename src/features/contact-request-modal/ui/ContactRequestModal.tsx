@@ -65,6 +65,7 @@ export default function Modal({
   prefilledMembershipId,
   prefilledTrainer = '',
   prefilledGroupDirection = '',
+  prefilledGroupSession,
   prefilledGroupRecommendation = false,
   announcement,
 }: ModalProps) {
@@ -142,7 +143,8 @@ export default function Modal({
       prefilledMembershipId,
       prefilledTrainer,
       prefilledGroupDirection,
-      prefilledGroupRecommendation
+      prefilledGroupRecommendation,
+      prefilledGroupSession
     );
 
     clearCloseTimer();
@@ -159,6 +161,7 @@ export default function Modal({
   }, [
     isOpen,
     prefilledGroupDirection,
+    prefilledGroupSession,
     prefilledGroupRecommendation,
     prefilledMembershipId,
     prefilledTopic,
@@ -290,7 +293,9 @@ export default function Modal({
       return {
         title: MODAL_TEXT.summaryGroup,
         value: selection.groupDirection,
-        meta: selectedGroupDirection ? `Тренер: ${selectedGroupDirection.trainer}` : '',
+        meta: selection.groupSession
+          ? `${selection.groupSession.day}, ${selection.groupSession.time} · Тренер: ${selection.groupSession.trainer}`
+          : selectedGroupDirection ? `Тренер: ${selectedGroupDirection.trainer}` : '',
         note: selectedGroupDirection?.shortDescription ?? '',
       };
     }
@@ -527,6 +532,7 @@ export default function Modal({
         ...(selection.groupDirection
           ? [`${MODAL_TEXT.mailLabelGroupDirection}: ${selection.groupDirection}`]
           : []),
+        ...(selection.groupSession ? [`Желаемое занятие по расписанию: ${selection.groupSession.day}, ${selection.groupSession.time}; тренер: ${selection.groupSession.trainer}`] : []),
         ...(questionText ? [`${MODAL_TEXT.mailLabelQuestion}: ${questionText}`] : []),
         `${MODAL_TEXT.mailLabelMessage}: ${detailMessage}`,
       ].join('\n');
@@ -627,6 +633,7 @@ export default function Modal({
       isPrivacyAccepted={isPrivacyAccepted}
       questionTextareaRef={questionTextareaRef}
       isOtherTopic={selection.topic === 'other'}
+      isScheduledGroup={Boolean(selection.groupSession)}
       onChangeSelection={handleChangeSelection}
       onSetFormData={setFormData}
       onSetFormError={setFormError}

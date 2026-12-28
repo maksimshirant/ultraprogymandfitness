@@ -1,4 +1,5 @@
 import { getMembershipById, getMembershipByTopic, memberships } from '@/content/memberships';
+import type { GroupSession } from '@/types/modal';
 import type { ContactFormData, FlowSelection, FlowStep } from '@/features/contact-request-modal/model/types';
 
 const RU_PHONE_REGEX = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
@@ -51,7 +52,8 @@ export const resolveInitialState = (
   prefilledMembershipId?: number,
   prefilledTrainer = '',
   prefilledGroupDirection = '',
-  prefilledGroupRecommendation = false
+  prefilledGroupRecommendation = false,
+  prefilledGroupSession?: GroupSession
 ): { step: FlowStep; entryStep: FlowStep; selection: FlowSelection } => {
   const selection = createEmptySelection();
   const normalizedTopic = prefilledTopic.trim();
@@ -83,7 +85,7 @@ export const resolveInitialState = (
     return {
       step: nextStep,
       entryStep: nextStep,
-      selection: { ...selection, topic: 'group', groupDirection: prefilledGroupDirection },
+      selection: { ...selection, topic: 'group', groupDirection: prefilledGroupDirection, groupSession: prefilledGroupDirection ? prefilledGroupSession : undefined },
     };
   }
 

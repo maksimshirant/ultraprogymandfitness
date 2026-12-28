@@ -20,6 +20,7 @@ interface ContactStepProps {
   isPrivacyAccepted: boolean;
   questionTextareaRef: RefObject<HTMLTextAreaElement | null>;
   isOtherTopic: boolean;
+  isScheduledGroup: boolean;
   onChangeSelection: () => void;
   onSetFormData: (next: ContactFormData) => void;
   onSetFormError: (next: string | null) => void;
@@ -37,6 +38,7 @@ export function ContactStep({
   isPrivacyAccepted,
   questionTextareaRef,
   isOtherTopic,
+  isScheduledGroup,
   onChangeSelection,
   onSetFormData,
   onSetFormError,
@@ -64,6 +66,8 @@ export function ContactStep({
         </div>
       </div>
 
+      {isScheduledGroup ? <p className="text-sm leading-relaxed text-white/70">Оставьте заявку на выбранное занятие. Менеджер подтвердит дату и наличие мест.</p> : null}
+
       <form onSubmit={onSubmit} className="space-y-5">
         <div>
           <label htmlFor="booking-name" className="mb-2 block text-sm font-medium">Ваше имя</label>
@@ -77,7 +81,7 @@ export function ContactStep({
               onSetFormData({ ...formData, name: event.target.value });
               if (formError) onSetFormError(null);
             }}
-            className={FORM_FIELD_CLASS}
+            className={cn(FORM_FIELD_CLASS, 'ym-disable-keys')}
           />
         </div>
 
@@ -99,7 +103,7 @@ export function ContactStep({
               onSetFormData({ ...formData, phone: nextPhone });
               if (formError) onSetFormError(null);
             }}
-            className={FORM_FIELD_CLASS}
+            className={cn(FORM_FIELD_CLASS, 'ym-disable-keys')}
           />
         </div>
 
@@ -117,7 +121,7 @@ export function ContactStep({
                 onSetFormData({ ...formData, question: event.target.value });
                 if (formError) onSetFormError(null);
               }}
-              className={cn(FORM_FIELD_CLASS, 'resize-none overflow-hidden')}
+              className={cn(FORM_FIELD_CLASS, 'resize-none overflow-hidden ym-disable-keys')}
             />
           </div>
         ) : null}

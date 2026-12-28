@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, ChevronsRight, Pause, Play } from 'lucide-react';
-import { BalancedHeading } from '@/components/typography/BalancedHeading';
+import { useSyncExternalStore } from 'react';
+import { ChevronDown } from 'lucide-react';
 import PublicAssetImage from '@/components/PublicAssetImage';
 import type { OpenModalHandler } from '@/types/modal';
 
@@ -10,86 +9,21 @@ interface HeroProps {
 
 
 const HERO_TEXT = {
-  area: '2 ЭТАЖА / 1800 М²',
-  amenities: [
-    'Кардиозона / Кроссфит / Единоборства',
-    'Сауна / Детская зона / Групповые тренировки',
-  ],
-  cta: 'Записаться на тренировку',
   galleryCta: 'Посмотреть клуб',
 } as const;
 
-const HERO_SLIDES = [
-  { src: `${import.meta.env.BASE_URL}sections/hero-gym-gray-desktop.png`, mobileSrc: `${import.meta.env.BASE_URL}sections/hero-gym-gray-mobile.png`, label: 'Тренажёрный зал', position: 'center' },
-  { src: `${import.meta.env.BASE_URL}sections/hero-cardio.png`, mobileSrc: `${import.meta.env.BASE_URL}sections/hero-cardio-mobile.png`, label: 'Кардиозона', position: 'center' },
-  { src: `${import.meta.env.BASE_URL}sections/hero-functional.png`, mobileSrc: `${import.meta.env.BASE_URL}sections/hero-functional-mobile.png`, label: 'Функциональная зона', position: 'center' },
-] as const;
+const DESKTOP_QUERY = '(min-width: 768px)';
+const subscribeDesktop = (onChange: () => void) => {
+  const query = window.matchMedia(DESKTOP_QUERY);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+};
+const getDesktopSnapshot = () => window.matchMedia(DESKTOP_QUERY).matches;
+const getDesktopServerSnapshot = () => false;
 
-// Introduces the club over a controllable slideshow of its existing photos.
+// Introduces the club using its existing photos.
 export default function Hero({ onOpenModal }: HeroProps) {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [loadedSlides, setLoadedSlides] = useState(() => HERO_SLIDES.map(() => false));
-  const [isPaused, setIsPaused] = useState(() =>
-    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
-  const [isPageVisible, setIsPageVisible] = useState(() =>
-    typeof document === 'undefined' || document.visibilityState !== 'hidden',
-  );
-  const [isHeroVisible, setIsHeroVisible] = useState(true);
-  const heroRef = useRef<HTMLElement>(null);
-
-  // Stops automatic movement when the visitor enables reduced motion or hides the tab.
-  useEffect(() => {
-    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    // Applies a newly enabled reduced-motion preference without overriding manual pause.
-    const handleMotionPreference = (event: MediaQueryListEvent) => {
-      if (event.matches) setIsPaused(true);
-    };
-    // Avoids advancing slides while the document is in the background.
-    const handleVisibilityChange = () => setIsPageVisible(document.visibilityState !== 'hidden');
-
-    motionPreference.addEventListener('change', handleMotionPreference);
-    document.addEventListener('visibilitychange', handleVisibilityChange);
-    return () => {
-      motionPreference.removeEventListener('change', handleMotionPreference);
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
-    };
-  }, []);
-
-  // Suspends the slideshow after the first screen scrolls out of view.
-  useEffect(() => {
-    if (!heroRef.current || !('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsHeroVisible(entry.isIntersecting);
-    });
-    observer.observe(heroRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  // Advances only to a loaded photo and gives every selected frame a full six seconds.
-  useEffect(() => {
-    if (isPaused || !isPageVisible || !isHeroVisible) return;
-    const nextSlide = (activeSlide + 1) % HERO_SLIDES.length;
-    if (!loadedSlides[nextSlide]) return;
-
-    const timeoutId = window.setTimeout(() => setActiveSlide(nextSlide), 6000);
-    return () => window.clearTimeout(timeoutId);
-  }, [activeSlide, loadedSlides, isPaused, isPageVisible, isHeroVisible]);
-
-  // Keeps the current frame visible until a background photo has finished loading.
-  const markSlideLoaded = (index: number) => {
-    setLoadedSlides((previous) => previous[index]
-      ? previous
-      : previous.map((isLoaded, slideIndex) => slideIndex === index || isLoaded));
-  };
-
-  // Manual selection pauses autoplay so the chosen photo stays on screen.
-  const selectSlide = (index: number) => {
-    if (!loadedSlides[index]) return;
-    setActiveSlide(index);
-    setIsPaused(true);
-  };
-
+  const desktop = useSyncExternalStore(subscribeDesktop, getDesktopSnapshot, getDesktopServerSnapshot);
   // Moves visitors directly to the club photo gallery.
   const handleScrollToGallery = () => {
     document.getElementById('flors-anchor')?.scrollIntoView({
@@ -99,66 +33,89 @@ export default function Hero({ onOpenModal }: HeroProps) {
   };
 
   return (
-    <section ref={heroRef} onFocusCapture={(event) => {
-      if (!(event.target instanceof HTMLElement && event.target.closest('[data-slide-autoplay]'))) {
-        setIsPaused(true);
-      }
-    }} aria-label="UltraPro: фотографии клуба" className="home-hero relative flex min-h-[100svh] items-center overflow-hidden bg-[#05060a]">
-      <div className="hero-media-layer pointer-events-none absolute inset-0" aria-hidden="true">
-        {HERO_SLIDES.map((slide, index) => (index === 0 || loadedSlides[index - 1]) && (
-          <div key={slide.src} className="hero-slide absolute inset-0" style={{ opacity: index === activeSlide ? 1 : 0 }}>
-            <PublicAssetImage src={slide.src} mobileSrc={slide.mobileSrc} alt="" loading="eager" fetchPriority={index === 0 ? 'high' : 'low'} sizes="(max-aspect-ratio: 1672/941) 178vh, 100vw" showPlaceholder={false} onLoad={() => markSlideLoaded(index)} pictureClassName="block h-full w-full" className="h-full w-full object-cover" style={{ objectPosition: slide.position }} />
+    <section aria-label="UltraPro: фотографии клуба" className="home-hero relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-[#05060a] md:flex-row md:items-center">
+      <h1 className="sr-only">Твоё время стать сильнее</h1>
+      <div className="flex min-h-[100svh] w-full flex-col md:hidden">
+        <div className="relative flex min-h-[280px] flex-1 flex-col overflow-hidden">
+          {!desktop && <PublicAssetImage src={`${import.meta.env.BASE_URL}sections/hero-gym-gray-mobile.png`} alt="" loading="eager" fetchPriority="high" sizes="100vw" showPlaceholder={false} pictureClassName="absolute inset-0 block h-full w-full" className="h-full w-full object-cover object-center" />}
+          <div className="absolute inset-0 bg-black/50" aria-hidden="true" />
+          <div className="absolute inset-y-[20%] left-[27%] w-[73%] overflow-hidden" aria-hidden="true">
+            {!desktop && <PublicAssetImage src={`${import.meta.env.BASE_URL}sections/hero-gym-gray-mobile.png`} alt="" loading="eager" sizes="100vw" showPlaceholder={false} pictureClassName="block h-full w-full" className="h-full w-full object-cover object-center" />}
           </div>
-        ))}
-      </div>
-      <div className="hero-overlay-layer pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(5,6,10,0.68)_0%,rgba(5,6,10,0.4)_45%,rgba(5,6,10,0.08)_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05060a] to-transparent" />
-      <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col px-4 pt-28 pb-36 sm:px-6 md:block md:min-h-0 md:pt-36 lg:px-8 lg:pt-36 lg:pb-40">
-        <div className="flex w-full flex-1 flex-col md:block">
-          <p className="mb-6 text-[clamp(1rem,4.5vw,1.5rem)] font-black leading-[1.08] tracking-[-0.055em] text-[#fff]">
-            <span className="block w-[142.857%] origin-left scale-x-[0.7] whitespace-nowrap uppercase">Фитнес-клуб UltraPro в Волжском</span>
-          </p>
-          <BalancedHeading as="h1" className="text-[min(14vw,12rem)] font-black leading-[1.08] tracking-[-0.035em] text-[#fff]">
-            <span className="block w-[142.857%] origin-left scale-x-[0.7] whitespace-nowrap uppercase">ТВОЕ ВРЕМЯ<br />СТАТЬ СИЛЬНЕЕ</span>
-          </BalancedHeading>
-          <div className="mt-6 max-w-3xl text-[#fff]">
-            <p className="text-2xl font-black leading-tight tracking-tight sm:text-3xl">{HERO_TEXT.area}</p>
-            <div className="mt-2 text-sm leading-relaxed sm:text-base">
-              {HERO_TEXT.amenities.map((amenity) => (
-                <p key={amenity}>{amenity}</p>
-              ))}
-            </div>
+          <p className="relative z-10 px-4 pt-[4.75rem] text-[clamp(0.65rem,2.7vw,1.15rem)] font-bold uppercase text-[#fff]">Фитнес-клуб UltraPro в Волжском</p>
+          <div className="relative z-10 my-auto w-full">
+            <svg viewBox="0 0 780 220" className="block w-full" aria-hidden="true">
+              <defs>
+                <filter id="hero-text-outline" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+                  <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="expanded" />
+                  <feComposite in="expanded" in2="SourceAlpha" operator="out" result="outline" />
+                  <feFlood floodColor="#e4edf5" result="color" />
+                  <feComposite in="color" in2="outline" operator="in" />
+                </filter>
+              </defs>
+              <text x="32" y="78" fill="#fff" fontSize="82" fontWeight="900" letterSpacing="-3" textLength="716" lengthAdjust="spacingAndGlyphs">ТВОЕ ВРЕМЯ СТАТЬ</text>
+              <text x="6" y="211" fill="#05060a" fillOpacity="0.5" fontSize="165" fontWeight="900" letterSpacing="2" textLength="766" lengthAdjust="spacingAndGlyphs">СИЛЬНЕЕ</text>
+              <text x="6" y="211" fill="#fff" filter="url(#hero-text-outline)" fontSize="165" fontWeight="900" letterSpacing="2" textLength="766" lengthAdjust="spacingAndGlyphs">СИЛЬНЕЕ</text>
+            </svg>
           </div>
-          <div className="mt-12 flex flex-col items-start gap-3 md:flex-row md:flex-wrap md:items-center md:gap-7">
-            <button type="button" onClick={() => onOpenModal({ topic: 'free_trial' })} className="hero-cta hero-cta-primary">
-              <svg className="hero-cta-shape" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,1 339,1 339,31 315,55 1,55 1,29" vectorEffect="non-scaling-stroke" /></svg>
-              <span className="hero-cta-sheen" aria-hidden="true" />
-              <span className="hero-cta-label"><span>{HERO_TEXT.cta} *</span></span>
-              <ChevronsRight aria-hidden="true" />
-            </button>
-            <button type="button" onClick={handleScrollToGallery} className="hero-cta hero-cta-secondary">
-              <svg className="hero-cta-shape" viewBox="0 0 340 56" preserveAspectRatio="none" aria-hidden="true"><polygon points="28,1 339,1 339,31 315,55 1,55 1,29" vectorEffect="non-scaling-stroke" /></svg>
-              <span className="hero-cta-label"><span>{HERO_TEXT.galleryCta}</span></span>
-              <ChevronsRight aria-hidden="true" />
-            </button>
-          </div>
-          <p className="mt-3 text-sm text-white/70">*Первое посещение бесплатно, по предварительной записи.</p>
         </div>
+        <div className="bg-[#05060a] px-4 py-3">
+          <button type="button" onClick={() => onOpenModal({ topic: 'free_trial' })} className="hero-ticket relative flex min-h-[68px] w-full items-stretch overflow-hidden text-left uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" aria-label="Записаться на первое бесплатное занятие">
+            <svg viewBox="0 0 720 140" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+              <defs>
+                <pattern id="ticket-notches" width="720" height="16" patternUnits="userSpaceOnUse"><rect width="720" height="16" fill="white" /><circle cx="0" cy="8" r="6" fill="black" /><circle cx="720" cy="8" r="6" fill="black" /></pattern>
+                <mask id="ticket-edge"><rect width="720" height="140" fill="url(#ticket-notches)" /></mask>
+              </defs>
+              <g mask="url(#ticket-edge)"><rect width="720" height="140" fill="#e6e1d8" /><path d="M500 0H720V140H468Z" fill="#234563" /><path d="M500 0L468 140" stroke="#12191b" strokeWidth="3" strokeDasharray="4 4" /></g>
+            </svg>
+            <span className="relative flex w-[67%] items-center px-4 py-3 text-[clamp(0.85rem,3.7vw,1.7rem)] font-black leading-[1.05] tracking-[-0.05em] text-[#12191b]"><span className="block w-[125%] origin-left scale-x-[0.8] whitespace-nowrap">Твой билет на первое<br />бесплатное занятие</span></span>
+            <span className="relative flex w-[33%] items-center justify-center py-3 text-center text-[clamp(0.8rem,3.5vw,1.6rem)] font-black leading-[1.05] tracking-[-0.04em] text-[#fff]"><span className="block w-[125%] scale-x-[0.8] whitespace-nowrap">Не забудь<br />записаться</span></span>
+          </button>
+        </div>
+        <button type="button" onClick={handleScrollToGallery} className="relative min-h-[200px] w-full overflow-hidden px-4 pt-3 pb-24 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white">
+          {!desktop && <PublicAssetImage src={`${import.meta.env.BASE_URL}sections/hero-functional-mobile.png`} alt="" loading="lazy" sizes="100vw" showPlaceholder={false} pictureClassName="absolute inset-0 block h-full w-full" className="h-full w-full object-cover object-center" />}
+          <span className="absolute inset-0 bg-black/65" aria-hidden="true" />
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#05060a] to-transparent" aria-hidden="true" />
+          <span className="relative block whitespace-nowrap text-[clamp(1.2rem,5.2vw,2.5rem)] font-black uppercase leading-none tracking-[-0.05em] text-[#fff]">Больше, чем просто зал</span>
+          <span className="relative mt-2 grid grid-cols-[1.3fr_0.65fr_1fr] gap-2 text-center text-[#fff]">
+            <span><span className="block text-[clamp(2.5rem,10vw,5rem)] font-black leading-none tracking-[-0.06em] text-transparent" style={{ WebkitTextStroke: '1px #e4edf5' }}>1800</span><span className="block text-[clamp(0.65rem,2.6vw,1rem)] font-bold">м² для тренировок</span></span>
+            <span><span className="block text-[clamp(2.5rem,10vw,5rem)] font-black leading-none tracking-[-0.06em] text-transparent" style={{ WebkitTextStroke: '1px #e4edf5' }}>2</span><span className="block text-[clamp(0.65rem,2.6vw,1rem)] font-bold">этажа</span></span>
+            <span><span className="sr-only">50+</span><span className="flex items-center justify-center text-[clamp(2.5rem,10vw,5rem)] font-black leading-none tracking-[-0.06em] text-transparent" aria-hidden="true"><span style={{ WebkitTextStroke: '1px #e4edf5' }}>50</span><svg viewBox="0 0 50 50" className="ml-[0.03em] h-[0.65em] w-[0.65em] shrink-0" fill="none"><path d="M19 3H31V19H47V31H31V47H19V31H3V19H19Z" stroke="#e4edf5" strokeWidth="1.5" vectorEffect="non-scaling-stroke" /></svg></span><span className="block text-[clamp(0.65rem,2.6vw,1rem)] font-bold">тренажёров</span></span>
+          </span>
+          <span className="relative mt-4 flex w-full items-center justify-center gap-2 text-sm font-bold text-[#a4c7df]">{HERO_TEXT.galleryCta}<ChevronDown className="h-5 w-5" aria-hidden="true" /></span>
+        </button>
       </div>
-      <div className="absolute inset-x-0 bottom-20 z-20 sm:bottom-24 lg:bottom-8">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-end gap-x-4 gap-y-2 px-4 sm:px-6 lg:px-8">
-          <div role="group" aria-label="Управление слайд-шоу" className="flex items-center gap-1">
-            <button type="button" onClick={() => selectSlide((activeSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)} disabled={!loadedSlides[(activeSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length]} aria-label="Предыдущее фото" className="hero-slide-control"><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>
-            <div className="hidden sm:flex">
-            {HERO_SLIDES.map((slide, index) => (
-              <button key={slide.src} type="button" onClick={() => selectSlide(index)} disabled={!loadedSlides[index]} aria-label={`Фото ${index + 1}: ${slide.label}`} aria-pressed={index === activeSlide} className="hero-slide-control">
-                <span className={index === activeSlide ? 'h-0.5 w-5 bg-white' : 'h-0.5 w-5 bg-white/40'} />
-              </button>
-            ))}
-            </div>
-            <button type="button" onClick={() => selectSlide((activeSlide + 1) % HERO_SLIDES.length)} disabled={!loadedSlides[(activeSlide + 1) % HERO_SLIDES.length]} aria-label="Следующее фото" className="hero-slide-control"><ChevronRight className="h-5 w-5" aria-hidden="true" /></button>
-            <button type="button" data-slide-autoplay onClick={() => setIsPaused((previous) => !previous)} aria-label={isPaused ? 'Включить автосмену фото' : 'Приостановить автосмену фото'} aria-pressed={!isPaused} className="hero-slide-control">
-              {isPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
+      <div className="relative hidden min-h-[100svh] w-full flex-col overflow-hidden md:flex">
+        {desktop && <PublicAssetImage src={`${import.meta.env.BASE_URL}sections/hero-gym-gray-desktop.png`} alt="" loading="eager" fetchPriority="high" sizes="(max-aspect-ratio: 1672/941) 178vh, 100vw" showPlaceholder={false} pictureClassName="absolute inset-0 block h-full w-full" className="h-full w-full object-cover object-center" />}
+        <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#05060a] to-transparent" aria-hidden="true" />
+        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col items-center px-8 pt-28 pb-28 lg:pb-16">
+          <p className="text-center text-sm font-bold uppercase tracking-wide text-[#fff] lg:text-base">Фитнес-клуб UltraPro в Волжском</p>
+          <div className="my-auto w-full max-w-[1000px] py-3 md:max-lg:max-w-[min(100%,65svh)] lg:py-6">
+            <svg viewBox="0 0 780 220" className="block w-full" aria-hidden="true">
+              <defs><filter id="hero-desktop-text-outline" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="expanded" /><feComposite in="expanded" in2="SourceAlpha" operator="out" result="outline" /><feFlood floodColor="#e4edf5" result="color" /><feComposite in="color" in2="outline" operator="in" /></filter></defs>
+              <text x="32" y="78" fill="#fff" fontSize="82" fontWeight="900" letterSpacing="-3" textLength="716" lengthAdjust="spacingAndGlyphs">ТВОЕ ВРЕМЯ СТАТЬ</text>
+              <text x="6" y="211" fill="#05060a" fillOpacity="0.5" fontSize="165" fontWeight="900" letterSpacing="2" textLength="766" lengthAdjust="spacingAndGlyphs">СИЛЬНЕЕ</text>
+              <text x="6" y="211" fill="#fff" filter="url(#hero-desktop-text-outline)" fontSize="165" fontWeight="900" letterSpacing="2" textLength="766" lengthAdjust="spacingAndGlyphs">СИЛЬНЕЕ</text>
+            </svg>
+          </div>
+          <div className="flex w-full flex-col items-center gap-4 lg:gap-6">
+            <button type="button" onClick={() => onOpenModal({ topic: 'free_trial' })} className="hero-ticket relative flex min-h-20 w-full max-w-xl items-stretch overflow-hidden text-left uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:min-h-24" aria-label="Записаться на первое бесплатное занятие">
+              <svg viewBox="0 0 720 140" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+                <defs><pattern id="desktop-ticket-notches" width="720" height="16" patternUnits="userSpaceOnUse"><rect width="720" height="16" fill="white" /><circle cx="0" cy="8" r="6" fill="black" /><circle cx="720" cy="8" r="6" fill="black" /></pattern><mask id="desktop-ticket-edge"><rect width="720" height="140" fill="url(#desktop-ticket-notches)" /></mask></defs>
+                <g mask="url(#desktop-ticket-edge)"><rect width="720" height="140" fill="#e6e1d8" /><path d="M500 0H720V140H468Z" fill="#234563" /><path d="M500 0L468 140" stroke="#12191b" strokeWidth="3" strokeDasharray="4 4" /></g>
+              </svg>
+              <span className="relative flex w-[67%] items-center px-5 py-4 text-[clamp(0.9rem,1.8vw,1.55rem)] font-black leading-[1.05] tracking-[-0.05em] text-[#12191b]"><span className="block w-[125%] origin-left scale-x-[0.8] whitespace-nowrap">Твой билет на первое<br />бесплатное занятие</span></span>
+              <span className="relative flex w-[33%] items-center justify-center py-4 text-center text-[clamp(0.85rem,1.65vw,1.45rem)] font-black leading-[1.05] tracking-[-0.04em] text-[#fff]"><span className="block w-[125%] scale-x-[0.8] whitespace-nowrap">Не забудь<br />записаться</span></span>
+            </button>
+            <button type="button" onClick={handleScrollToGallery} className="w-full max-w-xl text-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <span className="block text-[clamp(1.25rem,2.2vw,2rem)] font-black uppercase leading-none tracking-[-0.05em] text-[#fff]">Больше, чем просто зал</span>
+              <span className="mt-3 grid grid-cols-3 gap-3 text-center text-[#fff]">
+                <span><span className="block text-[clamp(2.5rem,5vw,4.5rem)] font-black leading-none tracking-[-0.06em] text-transparent" style={{ WebkitTextStroke: '1px #e4edf5' }}>1800</span><span className="text-sm font-bold">м² для тренировок</span></span>
+                <span><span className="block text-[clamp(2.5rem,5vw,4.5rem)] font-black leading-none tracking-[-0.06em] text-transparent" style={{ WebkitTextStroke: '1px #e4edf5' }}>2</span><span className="text-sm font-bold">этажа</span></span>
+                <span><span className="sr-only">50+</span><span className="flex items-center justify-center text-[clamp(2.5rem,5vw,4.5rem)] font-black leading-none tracking-[-0.06em] text-transparent" aria-hidden="true"><span style={{ WebkitTextStroke: '1px #e4edf5' }}>50</span><svg viewBox="0 0 50 50" className="ml-[0.03em] h-[0.65em] w-[0.65em] shrink-0" fill="none"><path d="M19 3H31V19H47V31H31V47H19V31H3V19H19Z" stroke="#e4edf5" strokeWidth="1.5" vectorEffect="non-scaling-stroke" /></svg></span><span className="text-sm font-bold">тренажёров</span></span>
+              </span>
+              <span className="mt-3 flex items-center justify-center gap-2 text-sm font-bold text-[#a4c7df]">{HERO_TEXT.galleryCta}<ChevronDown className="h-5 w-5" aria-hidden="true" /></span>
             </button>
           </div>
         </div>

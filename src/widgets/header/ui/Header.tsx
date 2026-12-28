@@ -89,6 +89,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
       <header
         id="site-header"
         ref={headerRef}
+        inert={isDesktopViewport && isDesktopBottomNavigationVisible}
         className={cn(
           'site-header fixed top-0 left-0 right-0 z-50 border-b border-transparent bg-transparent transition-[transform,background-color,border-color,backdrop-filter,opacity] duration-500',
           zeroRightClassName,
