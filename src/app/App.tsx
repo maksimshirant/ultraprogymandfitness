@@ -5,7 +5,7 @@ import Announcement from '@/widgets/announcement/ui/Announcement';
 import AppRoutes from '@/router/AppRoutes';
 import { LegalDocumentModal } from '@/components/LegalDocumentModal';
 import { syncStructuredData } from '@/seo/structuredData';
-import type { OpenModalRequest } from '@/types/modal';
+import type { GroupSession, OpenModalRequest } from '@/types/modal';
 
 const ALLOWED_MODAL_TOPICS = new Set([
   'membership',
@@ -49,6 +49,7 @@ function App() {
   const [modalPrefilledMembershipId, setModalPrefilledMembershipId] = useState<number | undefined>(undefined);
   const [modalPrefilledTrainer, setModalPrefilledTrainer] = useState('');
   const [modalPrefilledGroupDirection, setModalPrefilledGroupDirection] = useState('');
+  const [modalPrefilledGroupSession, setModalPrefilledGroupSession] = useState<GroupSession>();
   const [modalPrefilledGroupRecommendation, setModalPrefilledGroupRecommendation] = useState(false);
   const [isCookieConsentOpen, setIsCookieConsentOpen] = useState(() => !hasCookieConsent());
   const [isCookiePolicyOpen, setIsCookiePolicyOpen] = useState(false);
@@ -210,6 +211,7 @@ function App() {
     setModalPrefilledMembershipId(normalizedMembershipId);
     setModalPrefilledTrainer(normalizedTrainer);
     setModalPrefilledGroupDirection(normalizedGroupDirection);
+    setModalPrefilledGroupSession(normalizedGroupDirection ? request.groupSession : undefined);
     setModalPrefilledGroupRecommendation(normalizedGroupRecommendation);
     setIsModalOpen(true);
   };
@@ -220,6 +222,7 @@ function App() {
     setModalPrefilledMembershipId(undefined);
     setModalPrefilledTrainer('');
     setModalPrefilledGroupDirection('');
+    setModalPrefilledGroupSession(undefined);
     setModalPrefilledGroupRecommendation(false);
   };
 
@@ -266,6 +269,7 @@ function App() {
             prefilledMembershipId={modalPrefilledMembershipId}
             prefilledTrainer={modalPrefilledTrainer}
             prefilledGroupDirection={modalPrefilledGroupDirection}
+            prefilledGroupSession={modalPrefilledGroupSession}
             prefilledGroupRecommendation={modalPrefilledGroupRecommendation}
           />
         </Suspense>

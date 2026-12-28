@@ -4,7 +4,7 @@ import { ArrowRight, ChevronRight, ChevronsRight } from 'lucide-react';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { BalancedHeading } from '@/components/typography/BalancedHeading';
 import { groupDirectionCategories, groupDirections, type GroupDirection } from '@/content/groupDirections';
-import type { OpenModalHandler } from '@/types/modal';
+import type { GroupSession, OpenModalHandler } from '@/types/modal';
 import { GROUP_TRAININGS_TEXT } from '@/features/group-trainings/model/constants';
 import { DirectionDetails, TrainerAvatar } from '@/features/group-trainings/ui/components/DirectionCardParts';
 import { GroupSchedulePreview } from '@/features/group-trainings/ui/components/GroupSchedulePreview';
@@ -18,6 +18,7 @@ interface GroupTrainingsProps {
 export default function GroupTrainingsSection({ onOpenModal }: GroupTrainingsProps) {
   const { hash } = useLocation();
   const [selectedDirection, setSelectedDirection] = useState<GroupDirection | null>(null);
+  const [selectedSession, setSelectedSession] = useState<GroupSession>();
   const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
 
   // Reveals the linked direction and immediately opens its existing description.
@@ -27,6 +28,7 @@ export default function GroupTrainingsSection({ onOpenModal }: GroupTrainingsPro
       document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant', block: 'start' });
       const direction = groupDirections.find((item) => item.key === hash.slice(1));
       if (direction) {
+        setSelectedSession(undefined);
         setSelectedDirection(direction);
         setIsDetailsModalOpen(true);
       }
@@ -35,7 +37,8 @@ export default function GroupTrainingsSection({ onOpenModal }: GroupTrainingsPro
   }, [hash]);
 
   // Opens the existing direction details without changing the booking payload.
-  const openDirectionDetails = (direction: GroupDirection) => {
+  const openDirectionDetails = (direction: GroupDirection, session?: GroupSession) => {
+    setSelectedSession(session);
     setSelectedDirection(direction);
     setIsDetailsModalOpen(true);
   };
@@ -167,13 +170,13 @@ export default function GroupTrainingsSection({ onOpenModal }: GroupTrainingsPro
             {selectedDirection ? (
               <>
                 <div className="mb-7 flex items-center gap-3 border-b border-white/15 pb-5">
-                  <TrainerAvatar direction={selectedDirection} />
+                  <TrainerAvatar direction={selectedSession && selectedSession.trainer !== selectedDirection.trainer ? { ...selectedDirection, trainer: selectedSession.trainer, trainerAvatar: undefined } : selectedDirection} />
                   <div>
-                    <p className="text-sm text-white/55">Тренер направления</p>
-                    <p className="mt-1 text-base font-medium text-white">{selectedDirection.trainer}</p>
+                    <p className="text-sm text-white/55">{selectedSession ? `${selectedSession.day}, ${selectedSession.time}` : 'Тренер направления'}</p>
+                    <p className="mt-1 text-base font-medium text-white">{selectedSession?.trainer ?? selectedDirection.trainer}</p>
                   </div>
                 </div>
-                <DirectionDetails direction={selectedDirection} unwrapped />
+                <DirectionDetails direction={selectedSession && selectedSession.trainer !== selectedDirection.trainer ? { ...selectedDirection, description: selectedDirection.shortDescription } : selectedDirection} unwrapped />
               </>
             ) : null}
           </div>
@@ -181,7 +184,7 @@ export default function GroupTrainingsSection({ onOpenModal }: GroupTrainingsPro
             <div className="shrink-0 border-t border-white/15 px-5 py-4 sm:px-8 sm:py-5">
               <p className="mb-3 text-sm leading-relaxed text-white/60">* Групповые занятия оплачиваются отдельно.</p>
               <DialogClose asChild>
-                <button type="button" onClick={() => onOpenModal({ topic: 'group', groupDirection: selectedDirection.text })} className="hero-cta hero-cta-primary">
+                <button type="button" onClick={() => onOpenModal({ topic: 'group', groupDirection: selectedDirection.text, groupSession: selectedSession })} className="hero-cta hero-cta-primary">
                   <svg className="hero-cta-shape" viewBox="0 0 240 48" preserveAspectRatio="none" aria-hidden="true"><polygon points="20,1 239,1 239,27 219,47 1,47 1,21" vectorEffect="non-scaling-stroke" /></svg>
                   <span className="hero-cta-label"><span>Записаться на занятие</span></span>
                   <ChevronsRight aria-hidden="true" />

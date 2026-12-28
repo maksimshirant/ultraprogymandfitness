@@ -26,6 +26,7 @@ export function DesktopScrollNavigation({
   return (
     <nav
       aria-label="Основная навигация"
+      inert={!isVisible}
       className={cn(
         'fixed left-1/2 top-4 z-50 flex -translate-x-1/2 items-center gap-1 rounded-[1.75rem] border border-[#354353] bg-[#171f2a] p-1 transition-[transform,opacity] duration-500 ease-out',
         isVisible ? '-translate-y-0 opacity-100' : 'pointer-events-none -translate-y-8 opacity-0'

@@ -1400,3 +1400,22 @@ nav .home-text-link[href^="tel:"] {
     -webkit-backdrop-filter: none !important;
   }
 }
+
+/* Keep the membership preview within small phones and the two-column desktop grid. */
+@media (max-width: 374px) {
+  #home-memberships > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #home-memberships table {
+    table-layout: fixed;
+  }
+  #home-memberships th,
+  #home-memberships td:not(:last-child) {
+    padding-right: 0.5rem;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #home-memberships h2 {
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+  }
+}

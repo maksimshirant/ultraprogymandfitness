@@ -1,3 +1,5 @@
+import type { GroupSession } from '@/types/modal';
+
 export interface ModalAnnouncement {
   label: string;
   title: string;
@@ -12,6 +14,7 @@ export interface ModalProps {
   prefilledMembershipId?: number;
   prefilledTrainer?: string;
   prefilledGroupDirection?: string;
+  prefilledGroupSession?: GroupSession;
   prefilledGroupRecommendation?: boolean;
   announcement?: ModalAnnouncement;
 }
@@ -23,6 +26,7 @@ export type FlowSelection = {
   membershipId?: number;
   trainer: string;
   groupDirection: string;
+  groupSession?: GroupSession;
   wantsGroupRecommendation: boolean;
 };
 

@@ -3,9 +3,10 @@ import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { HERO_SCHEDULE_ROWS } from '@/features/group-trainings/model/constants';
 import type { GroupDirection } from '@/content/groupDirections';
+import type { GroupSession } from '@/types/modal';
 
 interface GroupSchedulePreviewProps {
-  openDirectionDetails: (direction: GroupDirection) => void;
+  openDirectionDetails: (direction: GroupDirection, session: GroupSession) => void;
 }
 
 // Keeps the day toggles and lesson columns aligned at every screen width.
@@ -46,7 +47,7 @@ export function GroupSchedulePreview({ openDirectionDetails }: GroupSchedulePrev
                 <div key={row.id} className="flex min-h-16 items-center gap-3 py-3 md:min-h-20 md:gap-6">
                   <span className="w-20 shrink-0 text-xs tabular-nums text-white/70 md:w-28 md:text-sm">{row.time}</span>
                   {matchesDirection ? (
-                    <button type="button" onClick={() => openDirectionDetails(row.direction)} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left">
+                    <button type="button" onClick={() => openDirectionDetails(row.direction, { day: dayNames[HERO_SCHEDULE_ROWS.indexOf(selectedDay)], time: row.time, trainer: row.displayTrainer ?? row.direction.trainer })} className="flex min-h-11 min-w-0 flex-1 items-center gap-3 text-left">
                       <span className="min-w-0 flex-1"><span className="block text-sm font-semibold leading-snug text-white">{row.displayText}</span>{row.displayTrainer ? <span className="mt-1 block text-xs text-white/60">{row.displayTrainer}</span> : null}</span>
                       <ChevronRight className="h-4 w-4 shrink-0 text-white/60" aria-hidden="true" />
                     </button>
